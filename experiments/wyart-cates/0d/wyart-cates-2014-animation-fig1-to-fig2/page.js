@@ -9,7 +9,8 @@
 
   // ------------------------------------------------------------------ 1. model (units: lambda = 1, P* = 1)
   const PHI0 = 0.64, PHIM = 0.58, DELTA = PHI0 - PHIM;                 // Fig. 1 caption, p. 3
-  const FAMILY = [0.472, 0.508, 0.544, 0.554, 0.561, 0.568, 0.575, 0.578, 0.58, 0.59];  // Fig. 1 legend, p. 3
+  // Fig. 1 legend, p. 3. The legend is rounded: 0.5536, 0.5608, 0.5752, 0.5776 and 0.592 are fitted to the printed curves.
+  const FAMILY = [0.472, 0.508, 0.544, 0.5536, 0.5608, 0.568, 0.5752, 0.5776, 0.58, 0.592];
   const PHI_A = 0.56;                                                 // the curve that we follow
   const phiJ = p => PHIM + DELTA * Math.exp(-p);                       // eq. (4) with f = 1 - exp(-p)
   const rate = (p, phi) => p * (phiJ(p) - phi) ** 2;                   // eq. (3), solved for the strain rate
