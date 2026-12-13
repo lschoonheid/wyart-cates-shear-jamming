@@ -12,8 +12,6 @@ or:   pip install numpy scipy
 Out:  rate_sweeps.json, next to this script
 Next: plot_rate_sweeps.py
 
-This file needs no other file. You can copy the folder to any place.
-
 Geometry: a gap 0 < y < 1. The wall at y = 0 is at rest. The wall at y = 1 moves with the given velocity U.
           The gap width is 1, so U is also the mean strain rate.
 Units:    stress in sigma* (onset stress), viscosity in eta_s (solvent), time in eta_s / sigma*, length in H (gap).
@@ -21,7 +19,8 @@ Equations:
     momentum    eps du/dt = d(sigma)/dy,    sigma = eta(f) gdot,    gdot = du/dy
     viscosity   eta(f) = (1 - phi / phi_J(f))^-2,    phi_J(f) = phi_0 (1 - f) + phi_m f
     friction    df/dt = |gdot| / gamma0 (f_eq(sigma) - f),    f_eq(sigma) = exp(-1 / sigma)
-Parameters phi_0, phi_m and the exponent 2: Hermes et al., J. Rheol. 60, 905 (2016), cornstarch.
+Parameters phi_0, phi_m, the exponent 2 and f_eq: model curves in Fig. 5 of Hermes et al., J. Rheol. 60, 905 (2016).
+(These are not the values of their fit to the cornstarch data.)
 """
 import json
 from pathlib import Path
@@ -109,7 +108,7 @@ class Gap:
 if __name__ == "__main__":
     rate_down, rate_up = turning_rates()
     print(f"flow curve: jump up at the rate {rate_up:.5f}, jump down at the rate {rate_down:.5f}")
-    curve_stress = np.linspace(0.3, 9, 2000)
+    curve_stress = np.linspace(0.3, 20, 2000)
     result = {
         "phi": PHI,
         "turning_rates": {"down": rate_down, "up": rate_up},

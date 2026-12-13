@@ -12,15 +12,14 @@ or:   pip install numpy scipy
 Out:  solver_steady.json, next to this script
 Next: plot_solver_steady.py
 
-This file needs no other file. You can copy the folder to any place.
-
 Geometry: a gap 0 < y < 1. The wall at y = 0 is at rest. The wall at y = 1 carries the constant stress S.
 Units:    stress in sigma* (onset stress), viscosity in eta_s (solvent), time in eta_s / sigma*, length in H (gap).
 Equations:
     momentum    eps du/dt = d(sigma)/dy,    sigma = eta(f) gdot,    gdot = du/dy
     viscosity   eta(f) = (1 - phi / phi_J(f))^-2,    phi_J(f) = phi_0 (1 - f) + phi_m f
     friction    df/dt = |gdot| / gamma0 (f_eq(sigma) - f),    f_eq(sigma) = exp(-1 / sigma)
-Parameters phi_0, phi_m and the exponent 2: Hermes et al., J. Rheol. 60, 905 (2016), cornstarch.
+Parameters phi_0, phi_m, the exponent 2 and f_eq: model curves in Fig. 5 of Hermes et al., J. Rheol. 60, 905 (2016).
+(These are not the values of their fit to the cornstarch data.)
 """
 import json
 from pathlib import Path
