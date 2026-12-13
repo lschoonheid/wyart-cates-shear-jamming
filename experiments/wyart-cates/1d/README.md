@@ -7,10 +7,17 @@ Geometry of the two simulations: a suspension between two parallel walls. One wa
 The parameters are from Fig. 5 of Hermes et al., J. Rheol. 60, 905 (2016) (https://arxiv.org/abs/1511.08011).
 The caption gives phi_m = 0.56, phi_0 = 0.64 (there: phi_RCP) and beta = 1. The main text gives the exponent 2 (there: alpha).
 
-Compare our stress plots with their Fig. 5(b), the shear stress as a function of the shear rate:
-- The curve for phi = 0.55 is in the two plots, and it has the same S-shape.
-- The values on the axes are different: they divide by the onset pressure p*, we divide by the onset stress sigma* = mu p*.
-  Here mu is the stress ratio of their Fig. 5(c). For phi = 0.55 it is approximately 0.35.
+## Comparison with Hermes et al., Fig. 5(b)
+
+Our 1D simulation reproduces the WC flow curve for phi = 0.55 of their Fig. 5(b), after a rescale by the stress ratio mu(phi).
+Fig. 5(b) shows the shear stress as a function of the shear rate. It is the steady WC formula, not a simulation.
+
+- Units: they divide by the onset pressure p*, we divide by the onset stress sigma* = mu p*.
+  Our plots are not rescaled. To compare, multiply our two axes by mu(0.55), approximately 0.35 (read from their Fig. 5(c)).
+- Source of mu(phi): the empirical formula of Boyer et al., from measurements on frictional spheres.
+  Hermes et al. use it with phi_m = 0.56.
+- Check: our turning points (strain rate 0.0100 and 0.0091) become 0.0035 and 0.0032.
+  This agrees with Fig. 5(b), as far as we can read the figure by eye.
 - Our curve for phi = 0.50 is not in Fig. 5(b). It is in Fig. 5(a), which shows the viscosity. We do not plot the viscosity.
 
 ## Steady flow
