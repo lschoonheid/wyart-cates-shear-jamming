@@ -24,8 +24,8 @@ Fig. 5(b) shows the shear stress as a function of the shear rate. It is the stea
 
 Make the simulation data, then plot the results:
 
-    python simulate_solver_steady.py
-    python plot_solver_steady.py
+    uv run simulate_solver_steady.py
+    uv run plot_solver_steady.py
 
 This simulation gives S-shaped flow curves, as in Fig. 1 of Wyart and Cates (WC).
 It does not reproduce that figure exactly: the axis shows the shear stress, not the pressure,
@@ -38,8 +38,8 @@ In the S-shaped part, the strain rate decreases when the stress increases.
 
 ## Rate sweeps
 
-    python simulate_rate_sweeps.py
-    python plot_rate_sweeps.py
+    uv run simulate_rate_sweeps.py
+    uv run plot_rate_sweeps.py
 
 The geometry is the same, but the physical scenario is different: a motor sets the strain rate.
 When the motor speed increases, the shear stress suddenly jumps up at a critical strain rate.

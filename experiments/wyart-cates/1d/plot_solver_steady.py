@@ -1,11 +1,6 @@
-# /// script
-# dependencies = ["matplotlib"]
-# ///
 """Plot solver_steady.svg: the steady states of the 1D solver (circles) on the WC flow curves (lines).
 
-Run:  uv run plot_solver_steady.py              (uv installs matplotlib)
-or:   pip install matplotlib
-      python plot_solver_steady.py
+Run:  uv run plot_solver_steady.py
 In:   solver_steady.json, next to this script   (make it with simulate_solver_steady.py)
 Out:  solver_steady.svg, next to this script
 """

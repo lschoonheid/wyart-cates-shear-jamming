@@ -1,11 +1,6 @@
-# /// script
-# dependencies = ["numpy", "matplotlib"]
-# ///
 """Reproduce Fig. 1 of Wyart and Cates, Phys. Rev. Lett. 112, 098302 (2014): the flow curves p(strain rate).
 
-Run:  uv run plot_fig1.py          (uv installs numpy and matplotlib)
-or:   pip install numpy matplotlib
-      python plot_fig1.py
+Run:  uv run plot_fig1.py
 Out:  fig1.png, next to this script
 
 Model, in rescaled units (p = P / P*, lambda = 1):

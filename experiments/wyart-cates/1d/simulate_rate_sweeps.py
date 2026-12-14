@@ -1,14 +1,9 @@
-# /// script
-# dependencies = ["numpy", "scipy"]
-# ///
 """Simulate strain-rate sweeps of a 1D Wyart-Cates (WC) model: stress jumps and hysteresis.
 
 Question: what does the stress do if you increase the strain rate step by step, and then decrease it?
 The flow is not restarted between two rates. Thus the suspension "remembers" its last state.
 
-Run:  uv run simulate_rate_sweeps.py            (uv installs numpy and scipy)
-or:   pip install numpy scipy
-      python simulate_rate_sweeps.py
+Run:  uv run simulate_rate_sweeps.py
 Out:  rate_sweeps.json, next to this script
 Next: plot_rate_sweeps.py
 

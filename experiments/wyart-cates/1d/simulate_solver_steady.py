@@ -1,14 +1,9 @@
-# /// script
-# dependencies = ["numpy", "scipy"]
-# ///
 """Simulate the steady states of a 1D Wyart-Cates (WC) model at a constant wall stress.
 
 Question: does the time-dependent solver come back to the known steady flow curve?
 Each run starts 5 % away from the steady strain rate. Then the solver runs until the flow is steady.
 
-Run:  uv run simulate_solver_steady.py          (uv installs numpy and scipy)
-or:   pip install numpy scipy
-      python simulate_solver_steady.py
+Run:  uv run simulate_solver_steady.py
 Out:  solver_steady.json, next to this script
 Next: plot_solver_steady.py
 

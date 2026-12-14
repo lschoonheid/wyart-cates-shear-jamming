@@ -1,11 +1,6 @@
-# /// script
-# dependencies = ["numpy", "matplotlib"]
-# ///
 """Plot rate_sweeps.svg: stress jumps and hysteresis when the strain rate increases and decreases.
 
-Run:  uv run plot_rate_sweeps.py                (uv installs numpy and matplotlib)
-or:   pip install numpy matplotlib
-      python plot_rate_sweeps.py
+Run:  uv run plot_rate_sweeps.py
 In:   rate_sweeps.json, next to this script     (make it with simulate_rate_sweeps.py)
 Out:  rate_sweeps.svg, next to this script
 

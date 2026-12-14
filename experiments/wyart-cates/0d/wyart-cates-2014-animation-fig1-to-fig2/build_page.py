@@ -10,7 +10,7 @@ Out:  ../wyart-cates-2014-animation-fig1-to-fig2.html   one file: no other file 
 There is no data file: page.js calculates all curves from eqs. (3) and (4) of the paper.
 
 Run (from this folder; only the Python standard library is necessary):
-    python build_page.py
+    uv run build_page.py
 """
 import base64
 from pathlib import Path
