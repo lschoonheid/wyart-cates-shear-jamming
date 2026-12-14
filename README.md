@@ -10,6 +10,42 @@ The frequency (1–5 Hz) and speed (0.03–0.3 m/s) are an order of magnitude be
 The 0D model already predicts this gap, so it is a limit of the model, not of the numerics.
 Summary: [`docs/overnight-results.md`](docs/overnight-results.md).
 
+## The model without space: 0D and 1D
+
+**0D: the Wyart–Cates flow curves** ([`0d/`](experiments/wyart-cates/0d/)). These reproduce Fig. 1 and 2 of
+Wyart & Cates, PRL 112, 098302 (2014), from the algebraic equations alone. Left: above a critical packing fraction the
+flow curve becomes S-shaped, so the strain rate falls while the stress rises (discontinuous shear thickening, DST).
+Right: the phase diagram, with frictionless flow, frictional flow, the hysteresis region between them, and jamming.
+An interactive animation from Fig. 1 to Fig. 2 is in
+[`wyart-cates-2014-animation-fig1-to-fig2.html`](experiments/wyart-cates/0d/wyart-cates-2014-animation-fig1-to-fig2.html) (download and open it in a browser).
+
+<p>
+  <img src="experiments/wyart-cates/0d/fig1.png" width="40%" alt="WC flow curves: pressure vs strain rate for growing phi">
+  <img src="experiments/wyart-cates/0d/fig2.png" width="44%" alt="WC phase diagram: frictional, frictionless, jammed">
+</p>
+
+**1D: a sheared gap** ([`1d/`](experiments/wyart-cates/1d/)). The suspension sits between a wall at rest and a moving wall,
+with parameters from Hermes et al., J. Rheol. 60, 905 (2016). Left: when the stress is imposed, the solver's steady states
+(circles) lie on the WC flow curves, including the backward-bending part at φ = 0.55. Right: when the rate is imposed,
+the stress jumps up at one critical rate on the way up and jumps down at a lower one on the way down. That is hysteresis.
+
+<p>
+  <img src="experiments/wyart-cates/1d/solver_steady.svg" width="40%" alt="1D steady states on the WC flow curves">
+  <img src="experiments/wyart-cates/1d/rate_sweeps.svg" width="58%" alt="1D rate sweeps up and down: hysteresis">
+</p>
+
+**0D settling ball** ([`oscillations/`](experiments/wyart-cates/oscillations/)). The ball's equation of motion
+is coupled to the relaxation equation for f (Richards type), with no flow field. Left: linear stability of steady settling
+for a 2 cm ball. Sustained oscillations (orange) occur only in a narrow band of light balls near φ_m. Right: one point in
+that band, φ = 0.454 and 60 g. A small kick away from the steady state grows. Larger disturbances (an impact, a jammed
+start, a start with no contacts) settle onto the same limit cycle of about 5 Hz.
+`stability_map.py` computes the same map against the buoyancy-corrected mass.
+
+<p>
+  <img src="experiments/wyart-cates/oscillations/figures/stability_map.png" width="100%" alt="0D ball: stability map and oscillation frequency vs phi and mass">
+  <img src="experiments/wyart-cates/oscillations/figures/impact_vs_perturb.png" width="100%" alt="0D ball: speed and f vs time and phase portrait for four initial conditions">
+</p>
+
 ## Animations
 
 Full-resolution MP4s and how to read the panels: [`docs/animations/`](docs/animations/README.md).
