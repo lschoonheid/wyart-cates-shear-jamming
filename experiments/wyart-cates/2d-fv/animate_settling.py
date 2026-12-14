@@ -52,6 +52,7 @@ def main():
     for xw in (xs[0], xs[-1]):
         ax.axvline(xw, color="0.6", lw=3)                       # container wall
     [ax.add_patch(b) for b in body_patches(p, R, "0.75", ec="k", lw=0.8, zorder=3)]
+    ax.set_ylim(zs[0], zs[-1])                          # the rod patch extends far beyond the domain
     cont = [ax.contour(xs, zs, mirror(F[0]), levels=[f_jam], colors="cyan", linewidths=1.3)]
     ax.set_xlabel("r (cm)" if axi else "x (cm)")
     ax.set_ylabel("z - z_ball (cm)")
@@ -88,7 +89,9 @@ def main():
     axd.set_xlim(0, t[-1])
     axd.invert_yaxis()
     axd.grid(alpha=0.3)
-    geo = "axisymmetric sphere" if axi else "planar cylinder"
+    shape = {"sphere": "sphere", "cylinder": f"flat cylinder (L = {p.get('L', 0) * 100:.0f} cm)", "rod": "long rod, flat tip",
+             "capped_rod": "long rod, round tip"}[p.get("shape", "sphere")]
+    geo = f"axisymmetric {shape}, R = {p['R'] * 100:g} cm" if axi else "planar cylinder"
     fig.suptitle(f"Finite volume, Wyart-Cates: {geo}, phi = {p['phi']}, ball mass {p['mu'] * 1000:.0f} g, "
                  f"container radius {p['Rc'] * 100:.0f} cm, ell = {p.get('ell', 0) * 1000:.0f} mm", fontsize=10)
 

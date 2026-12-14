@@ -71,6 +71,38 @@ With friction the intruder speed fluctuates; without friction the intruder settl
 
 ![LBM-DEM intruder with and without friction](docs/animations/preview/dem_mu1_vs_mu0.gif)
 
+**Body shape: flat cylinder and rod vs ball.** Von Kann's flat-bottomed cylinder (1.5 cm, longer than the bath is deep)
+oscillated at about half the ball's frequency, with a larger amplitude. The experiment changes several things at once,
+so we changed one at a time in the simulation. Left: a flat-ended cylinder (radius 2 cm, 4 cm long). Right: a long rod
+with a flat tip. Jams start at the edges and sides, not under the flat face; along the rod's side, jammed bands
+form over its whole length.
+([cylinder MP4](docs/animations/fv_shp_R2_cylinder_phi0.460_mu0.05.mp4),
+[rod MP4](docs/animations/fv_shp_R2_rod_phi0.460_mu0.05.mp4),
+[round-tipped rod MP4](docs/animations/fv_shp_R2_cappedrod_phi0.460_mu0.05.mp4))
+
+![Finite-volume shape study: flat cylinder (left) and long rod (right)](docs/animations/preview/fv_shapes.gif)
+
+Frequencies (same radius 2 cm, same buoyancy-corrected mass 50 g, φ = 0.46, 6 cm container; second half of a 3 s run):
+
+| body | frequency | peak-to-peak speed | mean speed |
+|---|---|---|---|
+| sphere | 3.8 Hz | 0.106 m/s | 0.071 m/s |
+| flat cylinder, 4 cm long | 3.8 Hz | 0.090 m/s | 0.071 m/s |
+| long rod, flat tip | 2.9 Hz | 0.082 m/s | 0.080 m/s |
+| long rod, round tip | 2.7 Hz | 0.094 m/s | 0.070 m/s |
+
+- A flat bottom alone changes nothing; the long side area lowers the frequency by ~25–30 %; the tip shape doesn't
+  matter. This points to the side area, not the flat bottom, as the cause of the cylinder's lower frequency in the
+  experiment. The cylinder's larger amplitude is not reproduced, and absolute frequencies are ~10x below the experiment
+  for all shapes, so only the ratios compare (model 0.7–0.75, experiment ~0.5).
+- **Model used:** the axisymmetric finite-volume solver ([`2d-fv/`](experiments/wyart-cates/2d-fv/), `--shape`), with the
+  Wyart–Cates viscosity and Richards' contact dynamics, cornstarch parameters of Richards et al. with their solvent
+  (6 mPa s), h = 1.25 mm, no regularisation length. The same settings as the sphere result, so only the shape differs.
+  Axisymmetry represents a vertical cylinder exactly; the planar lattice Boltzmann and particle codes cannot (their
+  "cylinder" lies horizontally). Caveats: the rods give only ~3 cycles (±10 %), no grid check for the shapes yet, and
+  the rod's buoyancy change while it pierces the free surface is not modelled.
+- Runs at von Kann's cylinder size (radius 0.75 cm) are in progress. Details: [`docs/shape-study.md`](docs/shape-study.md).
+
 ## Setup
 
 Dependencies are managed with [uv](https://docs.astral.sh/uv/).
@@ -102,3 +134,6 @@ Curated figures with checked captions are in the `pinned/` directories of `2d-fv
 - [`methods-for-ball-oscillations.md`](docs/methods-for-ball-oscillations.md): literature check of which numerical methods could work
 - [`overnight-results.md`](docs/overnight-results.md): results of all three methods side by side
 - [`presentation-qa.md`](docs/presentation-qa.md): expected questions and answers for the presentation
+- [`stop-go-near-bottom.md`](docs/stop-go-near-bottom.md): stop-go near the container bottom, continuum vs particles
+- [`shape-study.md`](docs/shape-study.md): sphere vs flat cylinder vs rod (von Kann's cylinder)
+- [`lbm-dem-stopgo.md`](docs/lbm-dem-stopgo.md): LBM–DEM with a bottom wall

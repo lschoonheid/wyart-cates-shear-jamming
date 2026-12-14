@@ -11,6 +11,9 @@ All runs are short re-runs of the pinned cases from `docs/overnight-results.md`,
 | `dem_p80_mu1_vs_mu0.mp4` | LBM-DEM, 1617 disks, phi = 0.80, heavy intruder; friction mu = 1 (left) vs mu = 0 (right) | disks coloured by downward speed relative to the mean intruder speed: the bright plug moves with the intruder; red lines are touching contacts (frictional when mu = 1). With friction the intruder speed fluctuates; without it it settles steadily |
 | `fv_bot2_es6_phi0.460_mu0.05.mp4` | finite volume with a container bottom (grey, rising in the ball frame), phi = 0.46, 50 g | bulk stop-go oscillation, then one abrupt brake at a gap of ~1.4 cm when a jammed layer bridges ball and floor; slow creep afterwards (`docs/stop-go-near-bottom.md`) |
 | `fv_bot2_es6_phi0.455_mu0.05.mp4` | same, phi = 0.455 (no bulk oscillation) | steady settling, then the same brake at ~1.4 cm |
+| `fv_shp_R2_cylinder_phi0.460_mu0.05.mp4` | finite volume, flat-ended cylinder, R = 2 cm, L = 4 cm, 50 g | 3.8 Hz, as the sphere; jams start at the edges and sides, not under the flat face (`docs/shape-study.md`) |
+| `fv_shp_R2_rod_phi0.460_mu0.05.mp4` | same, long rod with a flat tip | 2.9 Hz; jammed bands along the whole side of the rod |
+| `fv_shp_R2_cappedrod_phi0.460_mu0.05.mp4` | same, long rod with a hemispherical tip | 2.7 Hz; the tip shape barely matters |
 | `dem_stopgo_W_p80_mu1_S10_vs_W_p80_mu0_S10.mp4` | LBM-DEM with a bottom wall, friction (left) vs none (right) | with friction: repeated full stops above the wall as a contact network bridges intruder and wall; without: smooth approach, hits the wall (`docs/lbm-dem-stopgo.md`) |
 | `dem_stopgo_W_p80_mu1_S10.mp4`, `dem_stopgo_W_p80_mu1_S10_rho10.mp4`, `dem_stopgo_rho1000_vs_rho10.mp4` | same, single runs and heavy vs light intruder | stop-go sequences in a fixed lab view |
 
