@@ -103,6 +103,35 @@ Frequencies (same radius 2 cm, same buoyancy-corrected mass 50 g, φ = 0.46, 6 c
   the rod's buoyancy change while it pierces the free surface is not modelled.
 - Runs at von Kann's cylinder size (radius 0.75 cm) are in progress. Details: [`docs/shape-study.md`](docs/shape-study.md).
 
+**Stop-go near the container bottom.** Close to the bottom, von Kann's ball stops abruptly ~1 cm above it,
+re-accelerates and stops again (2–3 cycles). Their explanation: the layer under the ball is compressed until a jammed
+network bridges ball and bottom, which then relaxes as fluid seeps through the grains. We added a container bottom to
+two models. Details: [`docs/stop-go-near-bottom.md`](docs/stop-go-near-bottom.md).
+
+*Continuum, finite volume* (axisymmetric sphere, φ = 0.46, 50 g; the grey floor rises towards the ball in the ball
+frame). After the bulk stop-go oscillation, the ball brakes once, abruptly, at a gap of ~1.4 cm, when a jammed layer
+bridges ball and floor, and then only creeps (~0.01 m/s). The first stop is reproduced at about the right height; the
+repeated "go" is not, because the jammed layer carries the ball's weight and never releases (φ is fixed in this model).
+([MP4](docs/animations/fv_bot2_es6_phi0.460_mu0.05.mp4); φ = 0.455, no bulk oscillation:
+[MP4](docs/animations/fv_bot2_es6_phi0.455_mu0.05.mp4))
+
+![Finite-volume ball approaching the container bottom: one abrupt brake, then creep](docs/animations/preview/fv_bottom.gif)
+
+*Particles, LBM–DEM* (walls at bottom and top, 2168 disks, φ = 0.80, friction μ = 1 left, μ = 0 right). With friction
+the intruder stops repeatedly above the wall and restarts, while a frictional contact network (red) bridges it to the
+wall; without friction it slows smoothly and hits the wall. Over 11 frictional runs: first stop ~1.2 intruder diameters
+above the wall, 1–7 restarts. Qualitative only (2D, small box, dense intruder). Details:
+[`docs/lbm-dem-stopgo.md`](docs/lbm-dem-stopgo.md).
+([MP4](docs/animations/dem_stopgo_W_p80_mu1_S10_vs_W_p80_mu0_S10.mp4); more:
+[single run](docs/animations/dem_stopgo_W_p80_mu1_S10.mp4),
+[light intruder](docs/animations/dem_stopgo_W_p80_mu1_S10_rho10.mp4),
+[heavy vs light](docs/animations/dem_stopgo_rho1000_vs_rho10.mp4))
+
+![LBM-DEM intruder approaching a bottom wall, with and without friction](docs/animations/preview/dem_stopgo.gif)
+
+Together: the first stop needs only shear jamming of the squeezed gap (the continuum gets it); the repeated stop-go
+needs a jammed bridge that can give way under load, which the frictional particles do and the continuum WC model cannot.
+
 ## Setup
 
 Dependencies are managed with [uv](https://docs.astral.sh/uv/).
