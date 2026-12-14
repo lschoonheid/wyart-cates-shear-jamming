@@ -1,4 +1,7 @@
-# hydrohomies
+# Why a ball settling in cornstarch oscillates: simulating the Wyart–Cates model
+
+The "going beyond" part of our literature review on Wyart & Cates (2014), Richards et al. (2019)
+and von Kann et al. (2013).
 
 Simulations of a ball settling in a dense shear-thickening (cornstarch) suspension. The question: do they reproduce
 the velocity oscillations measured by von Kann et al., PRE 87, 042301 (2013)? The model is Wyart–Cates (WC)
