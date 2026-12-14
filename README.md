@@ -97,14 +97,16 @@ Frequencies (same radius 2 cm, same buoyancy-corrected mass 50 g, φ = 0.46, 6 c
 - A flat bottom alone changes nothing; the long side area lowers the frequency by ~25–30 %; the tip shape doesn't
   matter. This points to the side area, not the flat bottom, as the cause of the cylinder's lower frequency in the
   experiment. The cylinder's larger amplitude is not reproduced, and absolute frequencies are ~10x below the experiment
-  for all shapes, so only the ratios compare (model 0.7–0.75, experiment ~0.5).
+  for all shapes, so only the ratios compare (rod/sphere 0.66–0.76 in the model, ~0.5 in the experiment).
 - **Model used:** the axisymmetric finite-volume solver ([`2d-fv/`](experiments/wyart-cates/2d-fv/), `--shape`), with the
   Wyart–Cates viscosity and Richards' contact dynamics, cornstarch parameters of Richards et al. with their solvent
   (6 mPa s), h = 1.25 mm, no regularisation length. The same settings as the sphere result, so only the shape differs.
   Axisymmetry represents a vertical cylinder exactly; the planar lattice Boltzmann and particle codes cannot (their
   "cylinder" lies horizontally). Caveats: the rods give only ~3 cycles (±10 %), no grid check for the shapes yet, and
   the rod's buoyancy change while it pierces the free surface is not modelled.
-- Runs at von Kann's cylinder size (radius 0.75 cm) are in progress. Details: [`docs/shape-study.md`](docs/shape-study.md).
+- At von Kann's cylinder size (radius 0.75 cm, 20 g, finer grid h = 0.625 mm) the same pattern: sphere 3.4 Hz, flat
+  cylinder 3.75 Hz, long rod 2.3 Hz (rod/sphere 0.66), with less regular traces (±15 %). Details:
+  [`docs/shape-study.md`](docs/shape-study.md).
 
 **Stop-go near the container bottom.** Close to the bottom, von Kann's ball stops abruptly ~1 cm above it,
 re-accelerates and stops again (2–3 cycles). Their explanation: the layer under the ball is compressed until a jammed

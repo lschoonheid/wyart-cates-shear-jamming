@@ -33,13 +33,26 @@ Figures: `2d-fv/pinned/shp_R2_*.png` (with the run JSONs); animation `docs/anima
   ball's frequency), though by less. The larger amplitude of the cylinder is not reproduced.
 - Caveat: the rods give only ~3 cycles in 1.5 s; the frequencies are ±10 %.
 
-## 2. Von Kann's size: body radius 0.75 cm, mu = 20 g, h = 0.625 mm
+## 2. Von Kann's size: body radius 0.75 cm, mu = 20 g, h = 0.625 mm, 3 s (second half analysed)
 
-First attempt (`shp_R0.75_*`, 2 s, domain 5 cm below the body): not usable. All three bodies push a jammed column
-ahead of them that reaches the inflow boundary 5 cm below, where unjammed suspension enters. The traces are irregular.
-Physically interesting: a small body drives a long jammed plug in front of it, like the "cone-shaped jammed region
-below the sphere" von Kann mention for their narrow container.
-Re-run with 12 cm below the body and 3 s (`shp2_R0.75_*`): results to be added.
+Domain 12 cm below and 8 cm above the body (`shp2_R0.75_*`; figures in `2d-fv/pinned/`).
+
+| body | frequency | peak-to-peak | mean speed | cycles analysed |
+|---|---|---|---|---|
+| sphere | 3.4 Hz | 0.134 m/s | 0.141 m/s | 4 (irregular, two spectral peaks) |
+| flat cylinder, L = 1.5 cm | 3.75 Hz | 0.148 m/s | 0.131 m/s | 4 |
+| long rod, flat tip | 2.3 Hz | 0.151 m/s | 0.101 m/s | 2 (irregular) |
+
+- The same pattern as at 2 cm: the flat cylinder oscillates like the sphere; the long rod is slower (rod/sphere 0.66,
+  vs 0.76 at 2 cm; experiment ~0.5). Its amplitude is only slightly larger (+13 %), within the irregularity.
+- The traces are less regular than at 2 cm and the rod gives only 2 cycles: these frequencies are rough (±15 %).
+- Size: the small sphere (3.4 Hz) oscillates at about the same frequency as the 2 cm sphere (3.8 Hz), although it
+  is 2.7x smaller and moves 2x faster. Its strain per cycle, U/(R f) ≈ 5.5, is far from the ≈ 0.9 of the 2 cm
+  sphere, so the period is not set by strain at the body's scale. The jammed bands reach out towards the container
+  wall in both cases, which suggests the container scale (6 cm) matters for the period. (Masses differ, 20 vs 50 g.)
+- Correction: the first attempt (`shp_R0.75_*`, only 5 cm of domain below the body) showed a long jammed column ahead
+  of the body. With 12 cm below, f stays ≈ 0 more than 5 cm below the body: that column was an artifact of the inflow
+  boundary being too close, not physics.
 
 ## Not covered
 - The buoyancy that changes with depth (the rod piercing the free surface): the ball-frame domain has no free surface.
