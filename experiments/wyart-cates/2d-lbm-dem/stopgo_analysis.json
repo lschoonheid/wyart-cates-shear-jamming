@@ -1,0 +1,1671 @@
+[
+ {
+  "tag": "W_p78_mu0_S3",
+  "phi": 0.78,
+  "mu": 0.0,
+  "load": 3.0,
+  "rho": 1000.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 1679.2500000000002,
+  "gap_end_a": -0.016080749803150773,
+  "u_end": -8.393211877296778e-08,
+  "u_bulk": 0.21649728861088752,
+  "u_bulk_std_rel": 0.036758476252430235,
+  "u_ref": 0.21166627264742174,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 1,
+  "n_cycles_near_bottom": 0,
+  "first_stop_near_bottom": {
+   "t_start": 522.7500000000001,
+   "gap_a": -0.11087634537388613,
+   "gap_D": -0.006929771585867883,
+   "final": true,
+   "duration": 1156.5,
+   "bridge_frac_during": 1.0,
+   "f_wall_strip_max": 20.234968873666126,
+   "phi_below_start": null,
+   "contacts_below": 0.027756945453286944
+  },
+  "stops": [
+   {
+    "t_start": 522.7500000000001,
+    "gap_a": -0.11087634537388613,
+    "gap_D": -0.006929771585867883,
+    "final": true,
+    "duration": 1156.5,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 20.234968873666126,
+    "phi_below_start": null,
+    "contacts_below": 0.027756945453286944
+   }
+  ],
+  "dips": [],
+  "reached_rest": true,
+  "max_overlap": 0.08735366159991154,
+  "max_overlap_wall": 0.2966212663564153,
+  "mach_fluid_max": 0.03085544534263274,
+  "drho_max": 0.17562180757522583,
+  "fluid_mass_drift": 0.0005437903434084568,
+  "contacts_below_bulk": 0.05256363237904491
+ },
+ {
+  "tag": "W_p78_mu1_S3",
+  "phi": 0.78,
+  "mu": 1.0,
+  "load": 3.0,
+  "rho": 1000.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 2939.2500000000005,
+  "gap_end_a": 1.8907162150969974,
+  "u_end": -0.00015525392163504915,
+  "u_bulk": 0.12270711707923665,
+  "u_bulk_std_rel": 0.1929615625978103,
+  "u_ref": 0.10661269488657019,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 2,
+  "n_cycles_near_bottom": 1,
+  "first_stop_near_bottom": {
+   "t_start": 1078.5000000000002,
+   "gap_a": 11.08729961166533,
+   "gap_D": 0.6929562257290831,
+   "final": false,
+   "duration": 123.0,
+   "bridge_frac_during": 0.823170731707317,
+   "f_wall_strip_max": 1.8637722413826372,
+   "phi_below_start": 0.7542613636363636,
+   "u_peak_after": 0.045067443934244375,
+   "u_peak_after_rel": 0.4227211776439341,
+   "travel_until_next_a": 4.575570718766551,
+   "go_duration": 123.0,
+   "contacts_below": 0.09995210534942943
+  },
+  "stops": [
+   {
+    "t_start": 1078.5000000000002,
+    "gap_a": 11.08729961166533,
+    "gap_D": 0.6929562257290831,
+    "final": false,
+    "duration": 123.0,
+    "bridge_frac_during": 0.823170731707317,
+    "f_wall_strip_max": 1.8637722413826372,
+    "phi_below_start": 0.7542613636363636,
+    "u_peak_after": 0.045067443934244375,
+    "u_peak_after_rel": 0.4227211776439341,
+    "travel_until_next_a": 4.575570718766551,
+    "go_duration": 123.0,
+    "contacts_below": 0.09995210534942943
+   },
+   {
+    "t_start": 1324.5000000000002,
+    "gap_a": 4.1434832653383875,
+    "gap_D": 0.2589677040836492,
+    "final": true,
+    "duration": 1614.7500000000002,
+    "bridge_frac_during": 0.8844011142061281,
+    "f_wall_strip_max": 5.601669241291137,
+    "phi_below_start": 0.7444852941176471,
+    "contacts_below": 0.02836489648899732
+   }
+  ],
+  "dips": [
+   {
+    "t": 1089.0000000000002,
+    "gap_a": 10.984559905118637,
+    "u_min_rel": 0.08795856789586194,
+    "f_wall_strip": 1.4515179255977504
+   },
+   {
+    "t": 1418.2500000000002,
+    "gap_a": 3.880800308503785,
+    "u_min_rel": -0.15564556887305409,
+    "f_wall_strip": 2.0629750476259145
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.1255954290923742,
+  "max_overlap_wall": 0.11875850847442071,
+  "mach_fluid_max": 0.013601203720645154,
+  "drho_max": 0.021124958992004395,
+  "fluid_mass_drift": 0.0011713933236752183,
+  "contacts_below_bulk": 0.08019169446158311
+ },
+ {
+  "tag": "W_p80_mu0_S10",
+  "phi": 0.8,
+  "mu": 0.0,
+  "load": 10.0,
+  "rho": 1000.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 1446.7500000000002,
+  "gap_end_a": -0.07230903602218941,
+  "u_end": -1.9131048832309022e-07,
+  "u_bulk": 0.45787259972620714,
+  "u_bulk_std_rel": 0.00710267433420018,
+  "u_ref": 0.4550002986645213,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 1,
+  "n_cycles_near_bottom": 0,
+  "first_stop_near_bottom": {
+   "t_start": 234.75000000000003,
+   "gap_a": -0.5492428043628079,
+   "gap_D": -0.034327675272675495,
+   "final": true,
+   "duration": 1212.0000000000002,
+   "bridge_frac_during": 1.0,
+   "f_wall_strip_max": 14.770997633362922,
+   "phi_below_start": null,
+   "contacts_below": 0.10341664378022171
+  },
+  "stops": [
+   {
+    "t_start": 234.75000000000003,
+    "gap_a": -0.5492428043628079,
+    "gap_D": -0.034327675272675495,
+    "final": true,
+    "duration": 1212.0000000000002,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 14.770997633362922,
+    "phi_below_start": null,
+    "contacts_below": 0.10341664378022171
+   }
+  ],
+  "dips": [],
+  "reached_rest": true,
+  "max_overlap": 0.13622230383980494,
+  "max_overlap_wall": 0.5554623882922574,
+  "mach_fluid_max": 0.07429203574358338,
+  "drho_max": 0.5253555774688721,
+  "fluid_mass_drift": 0.00034815756684092314,
+  "contacts_below_bulk": 0.09067795138793217
+ },
+ {
+  "tag": "W_p80_mu0_S3",
+  "phi": 0.8,
+  "mu": 0.0,
+  "load": 3.0,
+  "rho": 1000.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 1986.7500000000002,
+  "gap_end_a": -0.016024983673523785,
+  "u_end": -4.498476285262274e-08,
+  "u_bulk": 0.12836837234906065,
+  "u_bulk_std_rel": 0.013280890340647231,
+  "u_ref": 0.1280321794700177,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 1,
+  "n_cycles_near_bottom": 0,
+  "first_stop_near_bottom": {
+   "t_start": 859.5000000000001,
+   "gap_a": -0.048822897520206965,
+   "gap_D": -0.0030514310950129353,
+   "final": true,
+   "duration": 1127.25,
+   "bridge_frac_during": 1.0,
+   "f_wall_strip_max": 13.225804399813004,
+   "phi_below_start": null,
+   "contacts_below": 0.03146888383622577
+  },
+  "stops": [
+   {
+    "t_start": 859.5000000000001,
+    "gap_a": -0.048822897520206965,
+    "gap_D": -0.0030514310950129353,
+    "final": true,
+    "duration": 1127.25,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 13.225804399813004,
+    "phi_below_start": null,
+    "contacts_below": 0.03146888383622577
+   }
+  ],
+  "dips": [],
+  "reached_rest": true,
+  "max_overlap": 0.04143444227999726,
+  "max_overlap_wall": 0.1300427128565662,
+  "mach_fluid_max": 0.015040506557712816,
+  "drho_max": 0.09553229808807373,
+  "fluid_mass_drift": 0.0006157554996935044,
+  "contacts_below_bulk": 0.04895227823533704
+ },
+ {
+  "tag": "W_p80_mu1_S10",
+  "phi": 0.8,
+  "mu": 1.0,
+  "load": 10.0,
+  "rho": 1000.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 2819.2500000000005,
+  "gap_end_a": 2.4114775273023596,
+  "u_end": 0.002693780863319711,
+  "u_bulk": 0.07567314004365328,
+  "u_bulk_std_rel": 0.2453356242827392,
+  "u_ref": 0.06375522713707707,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 2,
+  "n_cycles_near_bottom": 1,
+  "first_stop_near_bottom": {
+   "t_start": 938.2500000000001,
+   "gap_a": 29.655185479921542,
+   "gap_D": 1.8534490924950964,
+   "final": false,
+   "duration": 73.5,
+   "bridge_frac_during": 1.0,
+   "f_wall_strip_max": 2.115269600653954,
+   "phi_below_start": 0.79443359375,
+   "u_peak_after": 0.0909764258480755,
+   "u_peak_after_rel": 1.4269641868339897,
+   "travel_until_next_a": 27.16881114611947,
+   "go_duration": 690.7500000000001,
+   "contacts_below": 0.19832033929911932
+  },
+  "stops": [
+   {
+    "t_start": 938.2500000000001,
+    "gap_a": 29.655185479921542,
+    "gap_D": 1.8534490924950964,
+    "final": false,
+    "duration": 73.5,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 2.115269600653954,
+    "phi_below_start": 0.79443359375,
+    "u_peak_after": 0.0909764258480755,
+    "u_peak_after_rel": 1.4269641868339897,
+    "travel_until_next_a": 27.16881114611947,
+    "go_duration": 690.7500000000001,
+    "contacts_below": 0.19832033929911932
+   },
+   {
+    "t_start": 1702.5000000000002,
+    "gap_a": 2.3375941070453514,
+    "gap_D": 0.14609963169033446,
+    "final": true,
+    "duration": 1116.7500000000002,
+    "bridge_frac_during": 0.9812080536912752,
+    "f_wall_strip_max": 2.903062872100682,
+    "phi_below_start": 0.6215277777777778,
+    "contacts_below": 0.0
+   }
+  ],
+  "dips": [
+   {
+    "t": 961.5000000000001,
+    "gap_a": 29.700465323231157,
+    "u_min_rel": -0.09346366053586694,
+    "f_wall_strip": 1.3306317096226083
+   },
+   {
+    "t": 1499.2500000000002,
+    "gap_a": 6.5125266589364195,
+    "u_min_rel": 0.10648578547029976,
+    "f_wall_strip": 1.3016691068947346
+   },
+   {
+    "t": 1645.5000000000002,
+    "gap_a": 3.359203152197747,
+    "u_min_rel": 0.12473207210409169,
+    "f_wall_strip": 1.286641711822141
+   },
+   {
+    "t": 1722.7500000000002,
+    "gap_a": 2.570896554461971,
+    "u_min_rel": -0.32982802564450536,
+    "f_wall_strip": 1.1367853216086161
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.16122830726236792,
+  "max_overlap_wall": 0.22599361919981997,
+  "mach_fluid_max": 0.02558570253665338,
+  "drho_max": 0.06087350845336914,
+  "fluid_mass_drift": 0.0012935415958963414,
+  "contacts_below_bulk": 0.13765748052858165
+ },
+ {
+  "tag": "W_p80_mu1_S10_lub4",
+  "phi": 0.8,
+  "mu": 1.0,
+  "load": 10.0,
+  "rho": 1000.0,
+  "shrink": 0.8,
+  "lub_mult": 4.0,
+  "tau": 1.0,
+  "t_end": 3546.7500000000005,
+  "gap_end_a": -0.07206946233946443,
+  "u_end": 9.077317504014574e-08,
+  "u_bulk": 0.07664056798106599,
+  "u_bulk_std_rel": 0.23784264921164247,
+  "u_ref": 0.06583019125109593,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 5,
+  "n_cycles_near_bottom": 4,
+  "first_stop_near_bottom": {
+   "t_start": 1128.0000000000002,
+   "gap_a": 19.8399830564969,
+   "gap_D": 1.2399989410310563,
+   "final": false,
+   "duration": 90.75,
+   "bridge_frac_during": 1.0,
+   "f_wall_strip_max": 2.0433872479496857,
+   "phi_below_start": 0.760498046875,
+   "u_peak_after": 0.052199338775994426,
+   "u_peak_after_rel": 0.7929391937643113,
+   "travel_until_next_a": 13.984685708188847,
+   "go_duration": 363.0,
+   "contacts_below": 0.18617953681975008
+  },
+  "stops": [
+   {
+    "t_start": 1128.0000000000002,
+    "gap_a": 19.8399830564969,
+    "gap_D": 1.2399989410310563,
+    "final": false,
+    "duration": 90.75,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 2.0433872479496857,
+    "phi_below_start": 0.760498046875,
+    "u_peak_after": 0.052199338775994426,
+    "u_peak_after_rel": 0.7929391937643113,
+    "travel_until_next_a": 13.984685708188847,
+    "go_duration": 363.0,
+    "contacts_below": 0.18617953681975008
+   },
+   {
+    "t_start": 1581.7500000000002,
+    "gap_a": 5.317033465766146,
+    "gap_D": 0.3323145916103841,
+    "final": false,
+    "duration": 93.75,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 2.3640109164450167,
+    "phi_below_start": 0.7447916666666666,
+    "u_peak_after": 0.0350314024279907,
+    "u_peak_after_rel": 0.5321479667949089,
+    "travel_until_next_a": 1.0843817782267617,
+    "go_duration": 42.0,
+    "contacts_below": 0.10797815748400165
+   },
+   {
+    "t_start": 1717.5000000000002,
+    "gap_a": 4.102491377499415,
+    "gap_D": 0.25640571109371346,
+    "final": false,
+    "duration": 186.0,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 2.4270857134530854,
+    "phi_below_start": 0.7333984375,
+    "u_peak_after": 0.0246413126349029,
+    "u_peak_after_rel": 0.37431628507524156,
+    "travel_until_next_a": 0.8082448493707926,
+    "go_duration": 39.0,
+    "contacts_below": 0.06455282433578438
+   },
+   {
+    "t_start": 1942.5000000000002,
+    "gap_a": 2.466612628040993,
+    "gap_D": 0.15416328925256206,
+    "final": false,
+    "duration": 350.2500000000002,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 2.6940326787318756,
+    "phi_below_start": 0.5328125,
+    "u_peak_after": 0.03053338906488892,
+    "u_peak_after_rel": 0.4638204520540658,
+    "travel_until_next_a": 1.2678348924351983,
+    "go_duration": 50.25,
+    "contacts_below": 0.06269936717309159
+   },
+   {
+    "t_start": 2343.0000000000005,
+    "gap_a": 0.008677020381071543,
+    "gap_D": 0.0005423137738169714,
+    "final": true,
+    "duration": 1203.75,
+    "bridge_frac_during": 0.9869240348692403,
+    "f_wall_strip_max": 2.4938523758952997,
+    "phi_below_start": null,
+    "contacts_below": 0.04661084932429169
+   }
+  ],
+  "dips": [
+   {
+    "t": 1150.5000000000002,
+    "gap_a": 19.809513252541652,
+    "u_min_rel": -0.015043308417900227,
+    "f_wall_strip": 1.4622976785587583
+   },
+   {
+    "t": 1609.5000000000002,
+    "gap_a": 5.3578441758206115,
+    "u_min_rel": -0.0534648955697395,
+    "f_wall_strip": 1.154025594459238
+   },
+   {
+    "t": 1734.0000000000002,
+    "gap_a": 4.148949630643273,
+    "u_min_rel": -0.114419330061212,
+    "f_wall_strip": 1.348541339652824
+   },
+   {
+    "t": 1956.7500000000002,
+    "gap_a": 2.497982754896624,
+    "u_min_rel": -0.08697485572939048,
+    "f_wall_strip": 1.3016309971800355
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.1697664606841136,
+  "max_overlap_wall": 0.15716964559253277,
+  "mach_fluid_max": 0.011800811312013888,
+  "drho_max": 0.053708434104919434,
+  "fluid_mass_drift": 0.001443311636749156,
+  "contacts_below_bulk": 0.10626312095846532
+ },
+ {
+  "tag": "W_p80_mu1_S10_rho10",
+  "phi": 0.8,
+  "mu": 1.0,
+  "load": 10.0,
+  "rho": 10.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 2631.7500000000005,
+  "gap_end_a": 1.8734957038105726,
+  "u_end": 1.118696297738186e-07,
+  "u_bulk": 0.07999576617009702,
+  "u_bulk_std_rel": 0.4075754811286338,
+  "u_ref": 0.06947101799451559,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 4,
+  "n_cycles_near_bottom": 3,
+  "first_stop_near_bottom": {
+   "t_start": 812.2500000000001,
+   "gap_a": 30.477974436998636,
+   "gap_D": 1.9048734023124148,
+   "final": false,
+   "duration": 65.25,
+   "bridge_frac_during": 1.0,
+   "f_wall_strip_max": 0.9843754073474781,
+   "phi_below_start": 0.78173828125,
+   "u_peak_after": 0.12002068455955198,
+   "u_peak_after_rel": 1.7276367616928694,
+   "travel_until_next_a": 17.971054108763116,
+   "go_duration": 354.0000000000001,
+   "contacts_below": 0.1891461471526694
+  },
+  "stops": [
+   {
+    "t_start": 812.2500000000001,
+    "gap_a": 30.477974436998636,
+    "gap_D": 1.9048734023124148,
+    "final": false,
+    "duration": 65.25,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 0.9843754073474781,
+    "phi_below_start": 0.78173828125,
+    "u_peak_after": 0.12002068455955198,
+    "u_peak_after_rel": 1.7276367616928694,
+    "travel_until_next_a": 17.971054108763116,
+    "go_duration": 354.0000000000001,
+    "contacts_below": 0.1891461471526694
+   },
+   {
+    "t_start": 1231.5000000000002,
+    "gap_a": 12.040650973882567,
+    "gap_D": 0.7525406858676604,
+    "final": false,
+    "duration": 16.5,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.3684493723443316,
+    "phi_below_start": 0.7356770833333334,
+    "u_peak_after": 0.12866024983484792,
+    "u_peak_after_rel": 1.8519989133454908,
+    "travel_until_next_a": 5.017334237379295,
+    "go_duration": 108.75,
+    "contacts_below": 0.1449470139457012
+   },
+   {
+    "t_start": 1356.7500000000002,
+    "gap_a": 6.801723107944177,
+    "gap_D": 0.42510769424651107,
+    "final": false,
+    "duration": 23.25,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.337090216784418,
+    "phi_below_start": 0.7251157407407407,
+    "u_peak_after": 0.1182516093416343,
+    "u_peak_after_rel": 1.7021718229459326,
+    "travel_until_next_a": 4.698760855463515,
+    "go_duration": 128.25,
+    "contacts_below": 0.13302467554686073
+   },
+   {
+    "t_start": 1508.2500000000002,
+    "gap_a": 1.8720965933314204,
+    "gap_D": 0.11700603708321378,
+    "final": true,
+    "duration": 1123.5000000000002,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.0856138579347723,
+    "phi_below_start": 0.5736607142857143,
+    "contacts_below": 0.03164622976429894
+   }
+  ],
+  "dips": [
+   {
+    "t": 777.7500000000001,
+    "gap_a": 31.833068433369064,
+    "u_min_rel": 0.8770571330061839,
+    "f_wall_strip": 0.731884278075476
+   },
+   {
+    "t": 817.5000000000001,
+    "gap_a": 30.456549317087223,
+    "u_min_rel": 0.044729448891274094,
+    "f_wall_strip": 0.9373742548562872
+   },
+   {
+    "t": 905.2500000000001,
+    "gap_a": 29.130695009476113,
+    "u_min_rel": 0.31283926793740796,
+    "f_wall_strip": 0.7037887759849223
+   },
+   {
+    "t": 955.5000000000001,
+    "gap_a": 26.75524832853501,
+    "u_min_rel": 0.5675172516222912,
+    "f_wall_strip": 1.090250778699301
+   },
+   {
+    "t": 987.7500000000001,
+    "gap_a": 24.88264466775255,
+    "u_min_rel": 0.40130869113912643,
+    "f_wall_strip": 1.059268511477561
+   },
+   {
+    "t": 1109.2500000000002,
+    "gap_a": 17.296463414210045,
+    "u_min_rel": 0.34208186059563106,
+    "f_wall_strip": 1.0974738082483633
+   },
+   {
+    "t": 1181.2500000000002,
+    "gap_a": 13.574102603861867,
+    "u_min_rel": 0.31958805896031345,
+    "f_wall_strip": 1.3428922145252844
+   },
+   {
+    "t": 1232.2500000000002,
+    "gap_a": 12.036630142536758,
+    "u_min_rel": 0.09111429712328979,
+    "f_wall_strip": 1.326732655698692
+   },
+   {
+    "t": 1284.0000000000002,
+    "gap_a": 10.362701878530924,
+    "u_min_rel": 0.18535276851781468,
+    "f_wall_strip": 1.4403593020217749
+   },
+   {
+    "t": 1359.7500000000002,
+    "gap_a": 6.796704690882015,
+    "u_min_rel": 0.029010122148718773,
+    "f_wall_strip": 1.2572438935739185
+   },
+   {
+    "t": 1400.2500000000002,
+    "gap_a": 5.838476130012992,
+    "u_min_rel": 0.21768076721087748,
+    "f_wall_strip": 1.319448689378514
+   },
+   {
+    "t": 1449.0000000000002,
+    "gap_a": 4.021013368510317,
+    "u_min_rel": 0.46764738058464417,
+    "f_wall_strip": 1.2387739415129477
+   },
+   {
+    "t": 1476.0000000000002,
+    "gap_a": 2.518709593998368,
+    "u_min_rel": 0.10056181869966127,
+    "f_wall_strip": 1.1017835881161981
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.08279753611379004,
+  "max_overlap_wall": 0.07875361702843908,
+  "mach_fluid_max": 0.02918892151882427,
+  "drho_max": 0.03455829620361328,
+  "fluid_mass_drift": 0.0008747065264105292,
+  "contacts_below_bulk": 0.14222408545728155
+ },
+ {
+  "tag": "W_p80_mu1_S10_rho100",
+  "phi": 0.8,
+  "mu": 1.0,
+  "load": 10.0,
+  "rho": 100.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 3059.2500000000005,
+  "gap_end_a": -0.07207134163996809,
+  "u_end": 3.5541944384944046e-08,
+  "u_bulk": 0.07299217074883248,
+  "u_bulk_std_rel": 0.5628935787833328,
+  "u_ref": 0.05520834921888903,
+  "n_stops_bulk": 1,
+  "n_stops_near_bottom": 8,
+  "n_cycles_near_bottom": 7,
+  "first_stop_near_bottom": {
+   "t_start": 952.5000000000001,
+   "gap_a": 25.074668532348532,
+   "gap_D": 1.5671667832717833,
+   "final": false,
+   "duration": 22.5,
+   "bridge_frac_during": 1.0,
+   "f_wall_strip_max": 1.33233946208864,
+   "phi_below_start": 0.790283203125,
+   "u_peak_after": 0.04649480598299314,
+   "u_peak_after_rel": 0.842169828310776,
+   "travel_until_next_a": 5.530957635582592,
+   "go_duration": 210.7500000000001,
+   "contacts_below": 0.15684208413847414
+  },
+  "stops": [
+   {
+    "t_start": 718.5000000000001,
+    "gap_a": 40.547559140030764,
+    "gap_D": 2.5342224462519227,
+    "final": false,
+    "duration": 28.5,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 0.9952670188237536,
+    "phi_below_start": 0.7802734375,
+    "u_peak_after": 0.16598880294160726,
+    "u_peak_after_rel": 3.0065887730766585,
+    "travel_until_next_a": 15.300561928785463,
+    "go_duration": 205.5,
+    "contacts_below": 0.19571359402566046
+   },
+   {
+    "t_start": 952.5000000000001,
+    "gap_a": 25.074668532348532,
+    "gap_D": 1.5671667832717833,
+    "final": false,
+    "duration": 22.5,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.33233946208864,
+    "phi_below_start": 0.790283203125,
+    "u_peak_after": 0.04649480598299314,
+    "u_peak_after_rel": 0.842169828310776,
+    "travel_until_next_a": 5.530957635582592,
+    "go_duration": 210.7500000000001,
+    "contacts_below": 0.15684208413847414
+   },
+   {
+    "t_start": 1185.7500000000002,
+    "gap_a": 19.328633663729644,
+    "gap_D": 1.2080396039831027,
+    "final": false,
+    "duration": 39.75,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.1775185505716046,
+    "phi_below_start": 0.779296875,
+    "u_peak_after": 0.029531146698916808,
+    "u_peak_after_rel": 0.5349036353511001,
+    "travel_until_next_a": 0.7223223796793832,
+    "go_duration": 35.25,
+    "contacts_below": 0.17263939569959044
+   },
+   {
+    "t_start": 1260.7500000000002,
+    "gap_a": 18.334492442733755,
+    "gap_D": 1.1459057776708597,
+    "final": false,
+    "duration": 51.75,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.3477400514712479,
+    "phi_below_start": 0.777587890625,
+    "u_peak_after": 0.07321649099190909,
+    "u_peak_after_rel": 1.3261851156175983,
+    "travel_until_next_a": 13.60159978545021,
+    "go_duration": 327.75,
+    "contacts_below": 0.18153130540801007
+   },
+   {
+    "t_start": 1640.2500000000002,
+    "gap_a": 4.326527031198092,
+    "gap_D": 0.27040793944988073,
+    "final": false,
+    "duration": 45.75,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.8980217503486165,
+    "phi_below_start": 0.7049632352941176,
+    "u_peak_after": 0.025440555941642136,
+    "u_peak_after_rel": 0.4608099372936491,
+    "travel_until_next_a": 0.38558760154716154,
+    "go_duration": 18.75,
+    "contacts_below": 0.06589698367658031
+   },
+   {
+    "t_start": 1704.7500000000002,
+    "gap_a": 3.630823381195306,
+    "gap_D": 0.22692646132470662,
+    "final": false,
+    "duration": 48.0,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.735009520388457,
+    "phi_below_start": 0.5625,
+    "u_peak_after": 0.04039775159251556,
+    "u_peak_after_rel": 0.7317326484866865,
+    "travel_until_next_a": 0.8923825737761479,
+    "go_duration": 34.5,
+    "contacts_below": 0.06706501253825928
+   },
+   {
+    "t_start": 1787.2500000000002,
+    "gap_a": 2.5571096083828735,
+    "gap_D": 0.1598193505239296,
+    "final": false,
+    "duration": 15.75,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.125336339903626,
+    "phi_below_start": 0.4875,
+    "u_peak_after": 0.06475628455827134,
+    "u_peak_after_rel": 1.1729436846866557,
+    "travel_until_next_a": 1.7878229711320799,
+    "go_duration": 45.75,
+    "contacts_below": 0.035474609215535115
+   },
+   {
+    "t_start": 1848.7500000000002,
+    "gap_a": 0.649883917528685,
+    "gap_D": 0.040617744845542814,
+    "final": false,
+    "duration": 34.5,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 2.203160407678541,
+    "phi_below_start": 0.2604166666666667,
+    "u_peak_after": 0.04294927761094537,
+    "u_peak_after_rel": 0.7779489555223048,
+    "travel_until_next_a": 0.8993077830792204,
+    "go_duration": 28.5,
+    "contacts_below": 0.05700209519839586
+   },
+   {
+    "t_start": 1911.7500000000002,
+    "gap_a": 0.01136933612729063,
+    "gap_D": 0.0007105835079556644,
+    "final": true,
+    "duration": 1147.5000000000002,
+    "bridge_frac_during": 0.9941214892227302,
+    "f_wall_strip_max": 1.0084309573543755,
+    "phi_below_start": null,
+    "contacts_below": 0.015605457385797761
+   }
+  ],
+  "dips": [
+   {
+    "t": 885.7500000000001,
+    "gap_a": 28.823338474067775,
+    "u_min_rel": 0.8692770422679277,
+    "f_wall_strip": 1.0606212703038786
+   },
+   {
+    "t": 954.7500000000001,
+    "gap_a": 25.069393855022952,
+    "u_min_rel": 0.046956768916394546,
+    "f_wall_strip": 1.2566096760770233
+   },
+   {
+    "t": 1083.0000000000002,
+    "gap_a": 21.861036543588373,
+    "u_min_rel": 0.22960060918668496,
+    "f_wall_strip": 1.3466499914498422
+   },
+   {
+    "t": 1191.0000000000002,
+    "gap_a": 19.316373863369307,
+    "u_min_rel": 0.023604918947563353,
+    "f_wall_strip": 1.1390646085335614
+   },
+   {
+    "t": 1268.2500000000002,
+    "gap_a": 18.30579489917696,
+    "u_min_rel": 0.06092493834591638,
+    "f_wall_strip": 1.282987599305282
+   },
+   {
+    "t": 1386.7500000000002,
+    "gap_a": 15.22609045076591,
+    "u_min_rel": 0.4435432103520802,
+    "f_wall_strip": 1.2577530538575161
+   },
+   {
+    "t": 1452.0000000000002,
+    "gap_a": 12.622529711989081,
+    "u_min_rel": 0.6067744145069744,
+    "f_wall_strip": 0.829971273348635
+   },
+   {
+    "t": 1509.0000000000002,
+    "gap_a": 9.996470933474992,
+    "u_min_rel": 0.26026034573594375,
+    "f_wall_strip": 1.3862319035001713
+   },
+   {
+    "t": 1591.5000000000002,
+    "gap_a": 6.209584596088337,
+    "u_min_rel": 0.6381833826586006,
+    "f_wall_strip": 1.010710229180704
+   },
+   {
+    "t": 1616.2500000000002,
+    "gap_a": 5.12825491171353,
+    "u_min_rel": 0.24095007914065644,
+    "f_wall_strip": 1.2811451297461878
+   },
+   {
+    "t": 1645.5000000000002,
+    "gap_a": 4.352002885996779,
+    "u_min_rel": -0.14044958653776368,
+    "f_wall_strip": 1.5110398865683912
+   },
+   {
+    "t": 1710.7500000000002,
+    "gap_a": 3.6913821604325534,
+    "u_min_rel": -0.279542171869899,
+    "f_wall_strip": 1.2301597866313743
+   },
+   {
+    "t": 1790.2500000000002,
+    "gap_a": 2.551397351385173,
+    "u_min_rel": 0.0336747175999945,
+    "f_wall_strip": 0.982752835648458
+   },
+   {
+    "t": 1854.0000000000002,
+    "gap_a": 0.844712543737133,
+    "u_min_rel": -0.8957355462832856,
+    "f_wall_strip": 1.3995638784798847
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.10886469968285928,
+  "max_overlap_wall": 0.16989045250787682,
+  "mach_fluid_max": 0.019988526642695917,
+  "drho_max": 0.0694805383682251,
+  "fluid_mass_drift": 0.0011028060822173558,
+  "contacts_below_bulk": 0.13728614848561072
+ },
+ {
+  "tag": "W_p80_mu1_S10_seed2",
+  "phi": 0.8,
+  "mu": 1.0,
+  "load": 10.0,
+  "rho": 1000.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 3231.7500000000005,
+  "gap_end_a": -0.07211135855979744,
+  "u_end": -2.362740527354328e-07,
+  "u_bulk": 0.12400232927944968,
+  "u_bulk_std_rel": 0.35023115512654673,
+  "u_ref": 0.09633114733720215,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 2,
+  "n_cycles_near_bottom": 1,
+  "first_stop_near_bottom": {
+   "t_start": 1227.7500000000002,
+   "gap_a": 5.060867409266338,
+   "gap_D": 0.31630421307914613,
+   "final": false,
+   "duration": 213.75,
+   "bridge_frac_during": 0.8912280701754386,
+   "f_wall_strip_max": 3.314052829200263,
+   "phi_below_start": 0.73046875,
+   "u_peak_after": 0.03097867039538678,
+   "u_peak_after_rel": 0.32158519078930475,
+   "travel_until_next_a": 0.6840340806404335,
+   "go_duration": 27.0,
+   "contacts_below": 0.0910130144728048
+  },
+  "stops": [
+   {
+    "t_start": 1227.7500000000002,
+    "gap_a": 5.060867409266338,
+    "gap_D": 0.31630421307914613,
+    "final": false,
+    "duration": 213.75,
+    "bridge_frac_during": 0.8912280701754386,
+    "f_wall_strip_max": 3.314052829200263,
+    "phi_below_start": 0.73046875,
+    "u_peak_after": 0.03097867039538678,
+    "u_peak_after_rel": 0.32158519078930475,
+    "travel_until_next_a": 0.6840340806404335,
+    "go_duration": 27.0,
+    "contacts_below": 0.0910130144728048
+   },
+   {
+    "t_start": 1468.5000000000002,
+    "gap_a": 2.1597708867049494,
+    "gap_D": 0.13498568041905934,
+    "final": true,
+    "duration": 1763.2500000000002,
+    "bridge_frac_during": 0.9863945578231292,
+    "f_wall_strip_max": 6.930093199738021,
+    "phi_below_start": 0.5642361111111112,
+    "contacts_below": 0.04927447478673711
+   }
+  ],
+  "dips": [
+   {
+    "t": 1036.5000000000002,
+    "gap_a": 11.944824904575672,
+    "u_min_rel": 0.1539948427100608,
+    "f_wall_strip": 1.4553711200308794
+   },
+   {
+    "t": 1242.7500000000002,
+    "gap_a": 5.146409196263042,
+    "u_min_rel": -0.13737782564209527,
+    "f_wall_strip": 1.352760416373019
+   },
+   {
+    "t": 1337.2500000000002,
+    "gap_a": 4.500384484865183,
+    "u_min_rel": -0.1782622251225554,
+    "f_wall_strip": 1.139278825249235
+   },
+   {
+    "t": 1656.7500000000002,
+    "gap_a": 1.5659682306084797,
+    "u_min_rel": -0.2222729973280311,
+    "f_wall_strip": 1.1189857533105523
+   },
+   {
+    "t": 1792.5000000000002,
+    "gap_a": 1.4872784856906094,
+    "u_min_rel": -0.11297645328772762,
+    "f_wall_strip": 1.0681765518731974
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.20495841704592488,
+  "max_overlap_wall": 0.1760920760681839,
+  "mach_fluid_max": 0.023172575652635193,
+  "drho_max": 0.045082688331604004,
+  "fluid_mass_drift": 0.0013889275234668652,
+  "contacts_below_bulk": 0.09064192132809212
+ },
+ {
+  "tag": "W_p80_mu1_S10_shrink0.1",
+  "phi": 0.8,
+  "mu": 1.0,
+  "load": 10.0,
+  "rho": 1000.0,
+  "shrink": 0.4,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 4056.7500000000005,
+  "gap_end_a": 1.71747468492625,
+  "u_end": 0.000131850818847178,
+  "u_bulk": 0.04224393378681379,
+  "u_bulk_std_rel": 0.5011001888493213,
+  "u_ref": 0.03981245858688811,
+  "n_stops_bulk": 1,
+  "n_stops_near_bottom": 5,
+  "n_cycles_near_bottom": 4,
+  "first_stop_near_bottom": {
+   "t_start": 1942.5000000000002,
+   "gap_a": 21.129222176422765,
+   "gap_D": 1.3205763860264228,
+   "final": false,
+   "duration": 79.5,
+   "bridge_frac_during": 1.0,
+   "f_wall_strip_max": 1.7855635959169385,
+   "phi_below_start": 0.80322265625,
+   "u_peak_after": 0.056632693791392345,
+   "u_peak_after_rel": 1.4224867240438106,
+   "travel_until_next_a": 16.826635983521683,
+   "go_duration": 582.0000000000002,
+   "contacts_below": 0.18988663119196034
+  },
+  "stops": [
+   {
+    "t_start": 1197.0000000000002,
+    "gap_a": 41.98692564043484,
+    "gap_D": 2.6241828525271775,
+    "final": false,
+    "duration": 82.5,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.0603678520482585,
+    "phi_below_start": 0.75537109375,
+    "u_peak_after": 0.07469821443105495,
+    "u_peak_after_rel": 1.8762522356671578,
+    "travel_until_next_a": 20.428614984949526,
+    "go_duration": 663.0,
+    "contacts_below": 0.22010520623146362
+   },
+   {
+    "t_start": 1942.5000000000002,
+    "gap_a": 21.129222176422765,
+    "gap_D": 1.3205763860264228,
+    "final": false,
+    "duration": 79.5,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.7855635959169385,
+    "phi_below_start": 0.80322265625,
+    "u_peak_after": 0.056632693791392345,
+    "u_peak_after_rel": 1.4224867240438106,
+    "travel_until_next_a": 16.826635983521683,
+    "go_duration": 582.0000000000002,
+    "contacts_below": 0.18988663119196034
+   },
+   {
+    "t_start": 2604.0000000000005,
+    "gap_a": 4.1832634500193375,
+    "gap_D": 0.2614539656262086,
+    "final": false,
+    "duration": 50.25,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 3.419307544995958,
+    "phi_below_start": 0.7077205882352942,
+    "u_peak_after": 0.027479064851620483,
+    "u_peak_after_rel": 0.6902127079554559,
+    "travel_until_next_a": 1.0766112904753165,
+    "go_duration": 57.0,
+    "contacts_below": 0.12304346516602721
+   },
+   {
+    "t_start": 2711.2500000000005,
+    "gap_a": 3.217989124801404,
+    "gap_D": 0.20112432030008776,
+    "final": false,
+    "duration": 84.75,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 2.2804022932698516,
+    "phi_below_start": 0.6454326923076923,
+    "u_peak_after": 0.03796015136254382,
+    "u_peak_after_rel": 0.9534741814474544,
+    "travel_until_next_a": 1.4537578007079972,
+    "go_duration": 57.0,
+    "contacts_below": 0.05005161946635163
+   },
+   {
+    "t_start": 2853.0000000000005,
+    "gap_a": 1.467956151364966,
+    "gap_D": 0.09174725946031037,
+    "final": false,
+    "duration": 56.25,
+    "bridge_frac_during": 0.92,
+    "f_wall_strip_max": 3.377580385205771,
+    "phi_below_start": 0.6510416666666666,
+    "u_peak_after": 0.019868603551352754,
+    "u_peak_after_rel": 0.499054925432219,
+    "travel_until_next_a": 0.4406936878948766,
+    "go_duration": 29.25,
+    "contacts_below": 0.029632621687001214
+   },
+   {
+    "t_start": 2938.5000000000005,
+    "gap_a": 1.645126596425147,
+    "gap_D": 0.10282041227657168,
+    "final": true,
+    "duration": 1118.25,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 2.2637326573443812,
+    "phi_below_start": 0.671875,
+    "contacts_below": 0.0
+   }
+  ],
+  "dips": [
+   {
+    "t": 1539.7500000000002,
+    "gap_a": 31.627948310996132,
+    "u_min_rel": 0.2285624910306178,
+    "f_wall_strip": 1.3334458709262202
+   },
+   {
+    "t": 1725.7500000000002,
+    "gap_a": 26.84964591935926,
+    "u_min_rel": 0.5007059451714752,
+    "f_wall_strip": 0.8904751138756428
+   },
+   {
+    "t": 1965.7500000000002,
+    "gap_a": 21.18272828813904,
+    "u_min_rel": -0.12545303395761054,
+    "f_wall_strip": 1.2263766974211785
+   },
+   {
+    "t": 2157.0000000000005,
+    "gap_a": 18.38606207991669,
+    "u_min_rel": 0.36468231917620525,
+    "f_wall_strip": 1.261337348183842
+   },
+   {
+    "t": 2354.2500000000005,
+    "gap_a": 13.24694568631261,
+    "u_min_rel": 0.1961487343748058,
+    "f_wall_strip": 1.3403715017567637
+   },
+   {
+    "t": 2617.5000000000005,
+    "gap_a": 4.291008407557994,
+    "u_min_rel": -0.34612709621278065,
+    "f_wall_strip": 1.7678132831525772
+   },
+   {
+    "t": 2720.2500000000005,
+    "gap_a": 3.210070463425126,
+    "u_min_rel": -0.010518853402183712,
+    "f_wall_strip": 1.5772571368194284
+   },
+   {
+    "t": 2871.7500000000005,
+    "gap_a": 1.7800546789698082,
+    "u_min_rel": -0.675226164914855,
+    "f_wall_strip": 1.201953654675365
+   },
+   {
+    "t": 2958.0000000000005,
+    "gap_a": 1.803421042073115,
+    "u_min_rel": -0.3574733448754857,
+    "f_wall_strip": 1.1378986784694622
+   },
+   {
+    "t": 3033.7500000000005,
+    "gap_a": 1.8036591267785234,
+    "u_min_rel": -0.17155002691640192,
+    "f_wall_strip": 1.0701938138070348
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.15576313009602938,
+  "max_overlap_wall": 0.2646522253323782,
+  "mach_fluid_max": 0.012082776006173569,
+  "drho_max": 0.14250314235687256,
+  "fluid_mass_drift": 0.0015543025368787156,
+  "contacts_below_bulk": 0.1483731503526309
+ },
+ {
+  "tag": "W_p80_mu1_S10_shrink0.3",
+  "phi": 0.8,
+  "mu": 1.0,
+  "load": 10.0,
+  "rho": 1000.0,
+  "shrink": 1.2,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 2219.2500000000005,
+  "gap_end_a": 2.4719574236211823,
+  "u_end": 3.906541410994508e-06,
+  "u_bulk": 0.15812085614237614,
+  "u_bulk_std_rel": 0.1763886879161127,
+  "u_ref": 0.15043585295952358,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 2,
+  "n_cycles_near_bottom": 1,
+  "first_stop_near_bottom": {
+   "t_start": 946.5000000000001,
+   "gap_a": 1.8120735004190927,
+   "gap_D": 0.11325459377619329,
+   "final": false,
+   "duration": 115.50000000000011,
+   "bridge_frac_during": 0.4025974025974026,
+   "f_wall_strip_max": 6.4620733017995065,
+   "phi_below_start": 0.6138392857142857,
+   "u_peak_after": 0.047425980942029496,
+   "u_peak_after_rel": 0.31525716781617197,
+   "travel_until_next_a": 0.6092358277866534,
+   "go_duration": 15.75,
+   "contacts_below": 0.0254158911564151
+  },
+  "stops": [
+   {
+    "t_start": 946.5000000000001,
+    "gap_a": 1.8120735004190927,
+    "gap_D": 0.11325459377619329,
+    "final": false,
+    "duration": 115.50000000000011,
+    "bridge_frac_during": 0.4025974025974026,
+    "f_wall_strip_max": 6.4620733017995065,
+    "phi_below_start": 0.6138392857142857,
+    "u_peak_after": 0.047425980942029496,
+    "u_peak_after_rel": 0.31525716781617197,
+    "travel_until_next_a": 0.6092358277866534,
+    "go_duration": 15.75,
+    "contacts_below": 0.0254158911564151
+   },
+   {
+    "t_start": 1077.7500000000002,
+    "gap_a": 2.176882703255263,
+    "gap_D": 0.13605516895345393,
+    "final": true,
+    "duration": 1141.5000000000002,
+    "bridge_frac_during": 0.9665134602757715,
+    "f_wall_strip_max": 5.041559400427695,
+    "phi_below_start": 0.6510416666666666,
+    "contacts_below": 0.015384372692437994
+   }
+  ],
+  "dips": [
+   {
+    "t": 567.0000000000001,
+    "gap_a": 27.37854810615135,
+    "u_min_rel": 0.24037156519156933,
+    "f_wall_strip": 1.4597037405491375
+   },
+   {
+    "t": 804.0000000000001,
+    "gap_a": 11.137080686928428,
+    "u_min_rel": 0.23063119354716125,
+    "f_wall_strip": 1.3748108875165976
+   },
+   {
+    "t": 966.0000000000001,
+    "gap_a": 2.4572606968885005,
+    "u_min_rel": -0.3801078593401945,
+    "f_wall_strip": 1.2498501421526071
+   },
+   {
+    "t": 1093.5000000000002,
+    "gap_a": 2.396597078027053,
+    "u_min_rel": -0.1903603254650625,
+    "f_wall_strip": 1.0584510271427658
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.11446170564574709,
+  "max_overlap_wall": 0.4917413147418911,
+  "mach_fluid_max": 0.02012118137126057,
+  "drho_max": 0.12406307458877563,
+  "fluid_mass_drift": 0.0009065907740841705,
+  "contacts_below_bulk": 0.1035194543022413
+ },
+ {
+  "tag": "W_p80_mu1_S10_stiff",
+  "phi": 0.8,
+  "mu": 1.0,
+  "load": 10.0,
+  "rho": 1000.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 3936.7500000000005,
+  "gap_end_a": -0.01801592383561168,
+  "u_end": -1.0010157299743075e-08,
+  "u_bulk": 0.11871949432810544,
+  "u_bulk_std_rel": 0.26714107994966596,
+  "u_ref": 0.12350853481460833,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 2,
+  "n_cycles_near_bottom": 1,
+  "first_stop_near_bottom": {
+   "t_start": 888.7500000000001,
+   "gap_a": 10.309416491510408,
+   "gap_D": 0.6443385307194005,
+   "final": false,
+   "duration": 81.0,
+   "bridge_frac_during": 1.0,
+   "f_wall_strip_max": 1.9350453713808708,
+   "phi_below_start": 0.7061737804878049,
+   "u_peak_after": 0.0673942538779656,
+   "u_peak_after_rel": 0.5456647508540791,
+   "travel_until_next_a": 6.177239999717299,
+   "go_duration": 149.2500000000001,
+   "contacts_below": 0.1259623803001759
+  },
+  "stops": [
+   {
+    "t_start": 888.7500000000001,
+    "gap_a": 10.309416491510408,
+    "gap_D": 0.6443385307194005,
+    "final": false,
+    "duration": 81.0,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.9350453713808708,
+    "phi_below_start": 0.7061737804878049,
+    "u_peak_after": 0.0673942538779656,
+    "u_peak_after_rel": 0.5456647508540791,
+    "travel_until_next_a": 6.177239999717299,
+    "go_duration": 149.2500000000001,
+    "contacts_below": 0.1259623803001759
+   },
+   {
+    "t_start": 1119.0000000000002,
+    "gap_a": 2.609299881269843,
+    "gap_D": 0.16308124257936518,
+    "final": true,
+    "duration": 2817.75,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 17.48053427437593,
+    "phi_below_start": 0.61875,
+    "contacts_below": 0.07644661358392493
+   }
+  ],
+  "dips": [
+   {
+    "t": 903.0000000000001,
+    "gap_a": 10.174314038654412,
+    "u_min_rel": 0.06430665978587087,
+    "f_wall_strip": 1.1361587256065726
+   },
+   {
+    "t": 1245.7500000000002,
+    "gap_a": 2.1932173731728284,
+    "u_min_rel": -0.1052000446935957,
+    "f_wall_strip": 0.9107460240050937
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.06692293380068737,
+  "max_overlap_wall": 0.073136585089004,
+  "mach_fluid_max": 0.016776453280899134,
+  "drho_max": 0.04864490032196045,
+  "fluid_mass_drift": 0.00153335967012036,
+  "contacts_below_bulk": 0.08966836378817014
+ },
+ {
+  "tag": "W_p80_mu1_S3",
+  "phi": 0.8,
+  "mu": 1.0,
+  "load": 3.0,
+  "rho": 1000.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 6000.000000000001,
+  "gap_end_a": -0.015551482479671641,
+  "u_end": 9.656036262717774e-07,
+  "u_bulk": 0.06009637636488532,
+  "u_bulk_std_rel": 0.17390817207191192,
+  "u_ref": 0.054048601426637186,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 5,
+  "n_cycles_near_bottom": 4,
+  "first_stop_near_bottom": {
+   "t_start": 1476.7500000000002,
+   "gap_a": 20.599816452392872,
+   "gap_D": 1.2874885282745545,
+   "final": false,
+   "duration": 131.25,
+   "bridge_frac_during": 0.5485714285714286,
+   "f_wall_strip_max": 5.027904727136736,
+   "phi_below_start": 0.778076171875,
+   "u_peak_after": 0.03474664823839881,
+   "u_peak_after_rel": 0.6428778418172788,
+   "travel_until_next_a": 14.558492173306442,
+   "go_duration": 606.0000000000002,
+   "contacts_below": 0.16173478140346692
+  },
+  "stops": [
+   {
+    "t_start": 1476.7500000000002,
+    "gap_a": 20.599816452392872,
+    "gap_D": 1.2874885282745545,
+    "final": false,
+    "duration": 131.25,
+    "bridge_frac_during": 0.5485714285714286,
+    "f_wall_strip_max": 5.027904727136736,
+    "phi_below_start": 0.778076171875,
+    "u_peak_after": 0.03474664823839881,
+    "u_peak_after_rel": 0.6428778418172788,
+    "travel_until_next_a": 14.558492173306442,
+    "go_duration": 606.0000000000002,
+    "contacts_below": 0.16173478140346692
+   },
+   {
+    "t_start": 2214.0000000000005,
+    "gap_a": 5.911974501793361,
+    "gap_D": 0.3694984063620851,
+    "final": false,
+    "duration": 109.5,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 6.49587185499464,
+    "phi_below_start": 0.7447916666666666,
+    "u_peak_after": 0.01762104806956375,
+    "u_peak_after_rel": 0.32602227632997427,
+    "travel_until_next_a": 0.7185786755489652,
+    "go_duration": 54.75,
+    "contacts_below": 0.03142655955034766
+   },
+   {
+    "t_start": 2378.2500000000005,
+    "gap_a": 4.73705215722304,
+    "gap_D": 0.29606575982644,
+    "final": false,
+    "duration": 198.75,
+    "bridge_frac_during": 0.9811320754716981,
+    "f_wall_strip_max": 2.808846081768789,
+    "phi_below_start": 0.6800986842105263,
+    "u_peak_after": 0.01834580506450132,
+    "u_peak_after_rel": 0.33943163338653604,
+    "travel_until_next_a": 0.5070572746361819,
+    "go_duration": 33.0,
+    "contacts_below": 0.03924302565188851
+   },
+   {
+    "t_start": 2610.0000000000005,
+    "gap_a": 2.3563721519630043,
+    "gap_D": 0.14727325949768777,
+    "final": false,
+    "duration": 2636.2500000000005,
+    "bridge_frac_during": 0.9317211948790897,
+    "f_wall_strip_max": 4.518128546031006,
+    "phi_below_start": 0.5329861111111112,
+    "u_peak_after": 0.021892953227134776,
+    "u_peak_after_rel": 0.4050604946152243,
+    "travel_until_next_a": 0.993168730999197,
+    "go_duration": 51.75,
+    "contacts_below": 0.024139727976840063
+   },
+   {
+    "t_start": 5298.000000000001,
+    "gap_a": -0.01038624732955018,
+    "gap_D": -0.0006491404580968863,
+    "final": true,
+    "duration": 702.0,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 5.462134084966728,
+    "phi_below_start": null,
+    "contacts_below": 0.011702051233733485
+   }
+  ],
+  "dips": [
+   {
+    "t": 1237.5000000000002,
+    "gap_a": 30.563625371206825,
+    "u_min_rel": 0.5653767782258433,
+    "f_wall_strip": 1.3210611381057686
+   },
+   {
+    "t": 1510.5000000000002,
+    "gap_a": 20.746502538089967,
+    "u_min_rel": -0.15941353039125244,
+    "f_wall_strip": 2.1667540289590512
+   },
+   {
+    "t": 2035.5000000000002,
+    "gap_a": 9.374851684691993,
+    "u_min_rel": 0.19270785411285626,
+    "f_wall_strip": 1.654849170703464
+   },
+   {
+    "t": 2226.7500000000005,
+    "gap_a": 5.944561638876058,
+    "u_min_rel": -0.11050889733965691,
+    "f_wall_strip": 2.297865555846534
+   },
+   {
+    "t": 2630.2500000000005,
+    "gap_a": 2.4500726142670626,
+    "u_min_rel": -0.18179354326730351,
+    "f_wall_strip": 1.191186820765686
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.12822257396918202,
+  "max_overlap_wall": 0.12487589809958832,
+  "mach_fluid_max": 0.010277612860155636,
+  "drho_max": 0.03856706619262695,
+  "fluid_mass_drift": 0.0025343974046792006,
+  "contacts_below_bulk": 0.05944668091899733
+ },
+ {
+  "tag": "W_p80_mu1_S30",
+  "phi": 0.8,
+  "mu": 1.0,
+  "load": 30.0,
+  "rho": 1000.0,
+  "shrink": 0.8,
+  "lub_mult": 1.0,
+  "tau": 1.0,
+  "t_end": 2271.7500000000005,
+  "gap_end_a": 1.6071052717630145,
+  "u_end": -8.605816566612406e-05,
+  "u_bulk": 0.1225315630315339,
+  "u_bulk_std_rel": 0.5201634580155781,
+  "u_ref": 0.08994913594613707,
+  "n_stops_bulk": 0,
+  "n_stops_near_bottom": 4,
+  "n_cycles_near_bottom": 3,
+  "first_stop_near_bottom": {
+   "t_start": 1008.0000000000001,
+   "gap_a": 3.7231280947522336,
+   "gap_D": 0.2326955059220146,
+   "final": false,
+   "duration": 32.250000000000114,
+   "bridge_frac_during": 1.0,
+   "f_wall_strip_max": 1.4417441114276766,
+   "phi_below_start": 0.6927083333333334,
+   "u_peak_after": 0.03292824851440166,
+   "u_peak_after_rel": 0.3660763182218849,
+   "travel_until_next_a": 0.6010732847363034,
+   "go_duration": 23.25,
+   "contacts_below": 0.15155602520838005
+  },
+  "stops": [
+   {
+    "t_start": 1008.0000000000001,
+    "gap_a": 3.7231280947522336,
+    "gap_D": 0.2326955059220146,
+    "final": false,
+    "duration": 32.250000000000114,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.4417441114276766,
+    "phi_below_start": 0.6927083333333334,
+    "u_peak_after": 0.03292824851440166,
+    "u_peak_after_rel": 0.3660763182218849,
+    "travel_until_next_a": 0.6010732847363034,
+    "go_duration": 23.25,
+    "contacts_below": 0.15155602520838005
+   },
+   {
+    "t_start": 1063.5000000000002,
+    "gap_a": 2.745164068764389,
+    "gap_D": 0.1715727542977743,
+    "final": false,
+    "duration": 34.5,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.839482854160951,
+    "phi_below_start": 0.6747159090909091,
+    "u_peak_after": 0.07230340586175452,
+    "u_peak_after_rel": 0.8038254631489835,
+    "travel_until_next_a": 1.6318892083714687,
+    "go_duration": 32.25,
+    "contacts_below": 0.11934207154281319
+   },
+   {
+    "t_start": 1130.2500000000002,
+    "gap_a": 1.1985354090526563,
+    "gap_D": 0.07490846306579102,
+    "final": false,
+    "duration": 38.25,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 2.883575827790379,
+    "phi_below_start": 0.634375,
+    "u_peak_after": 0.034536137244515666,
+    "u_peak_after_rel": 0.3839518510238546,
+    "travel_until_next_a": 0.4921103915155953,
+    "go_duration": 18.0,
+    "contacts_below": 0.0
+   },
+   {
+    "t_start": 1186.5000000000002,
+    "gap_a": 1.1826878391219378,
+    "gap_D": 0.07391798994512111,
+    "final": true,
+    "duration": 1085.2500000000002,
+    "bridge_frac_during": 1.0,
+    "f_wall_strip_max": 1.9805525303970726,
+    "phi_below_start": 0.575,
+    "contacts_below": 0.016987346376181385
+   }
+  ],
+  "dips": [
+   {
+    "t": 651.0000000000001,
+    "gap_a": 22.6472660694125,
+    "u_min_rel": 0.3463989944087853,
+    "f_wall_strip": 0.9991666447899508
+   },
+   {
+    "t": 849.7500000000001,
+    "gap_a": 10.429506759633473,
+    "u_min_rel": 0.37344381361148016,
+    "f_wall_strip": 1.3190369689385943
+   },
+   {
+    "t": 924.7500000000001,
+    "gap_a": 6.739965631962839,
+    "u_min_rel": 0.2244646610912077,
+    "f_wall_strip": 1.450516651328997
+   },
+   {
+    "t": 1015.5000000000001,
+    "gap_a": 3.6753445189189247,
+    "u_min_rel": 0.05871342444294139,
+    "f_wall_strip": 1.203651316395544
+   },
+   {
+    "t": 1078.5000000000002,
+    "gap_a": 2.8460119410824127,
+    "u_min_rel": -0.17154083734045555,
+    "f_wall_strip": 1.2115852674017622
+   },
+   {
+    "t": 1142.2500000000002,
+    "gap_a": 1.45740298736966,
+    "u_min_rel": -0.4081673457701416,
+    "f_wall_strip": 1.206970532186876
+   },
+   {
+    "t": 1200.7500000000002,
+    "gap_a": 1.3524112114992572,
+    "u_min_rel": -0.24716317757502182,
+    "f_wall_strip": 1.0933219897051507
+   }
+  ],
+  "reached_rest": true,
+  "max_overlap": 0.27674962565084904,
+  "max_overlap_wall": 0.38307579639103573,
+  "mach_fluid_max": 0.02998149142013981,
+  "drho_max": 0.12379002571105957,
+  "fluid_mass_drift": 0.0009385420315357607,
+  "contacts_below_bulk": 0.1907734303631489
+ }
+]

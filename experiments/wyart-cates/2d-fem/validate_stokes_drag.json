@@ -1,0 +1,92 @@
+[
+ {
+  "case": "production mesh",
+  "h_mm": [
+   1.0,
+   2.0,
+   4.0
+  ],
+  "z_below": 0.08,
+  "z_above": 0.12,
+  "supg": true,
+  "elements": 5037,
+  "unknowns": 23222,
+  "F": 0.10173457868789851,
+  "F_ref": 0.10168598082075822,
+  "rel_error": 0.0004779210147556334,
+  "change_last_step": 3.1506147690762987e-09,
+  "wall_s": 2.0157148838043213
+ },
+ {
+  "case": "production mesh, no SUPG",
+  "h_mm": [
+   1.0,
+   2.0,
+   4.0
+  ],
+  "z_below": 0.08,
+  "z_above": 0.12,
+  "supg": false,
+  "elements": 5037,
+  "unknowns": 23222,
+  "F": 0.10173458484005315,
+  "F_ref": 0.10168598082075822,
+  "rel_error": 0.0004779815162585521,
+  "change_last_step": 3.155597561033119e-09,
+  "wall_s": 1.933229923248291
+ },
+ {
+  "case": "production mesh, long domain",
+  "h_mm": [
+   1.0,
+   2.0,
+   4.0
+  ],
+  "z_below": 0.12,
+  "z_above": 0.12,
+  "supg": true,
+  "elements": 5401,
+  "unknowns": 24910,
+  "F": 0.10170094454943983,
+  "F_ref": 0.10168598082075822,
+  "rel_error": 0.00014715626048777963,
+  "change_last_step": 4.181774038158892e-09,
+  "wall_s": 2.1069679260253906
+ },
+ {
+  "case": "fine mesh",
+  "h_mm": [
+   0.6,
+   1.2,
+   3.0
+  ],
+  "z_below": 0.08,
+  "z_above": 0.12,
+  "supg": true,
+  "elements": 11878,
+  "unknowns": 54279,
+  "F": 0.10176402237857457,
+  "F_ref": 0.10168598082075822,
+  "rel_error": 0.0007674760786731127,
+  "change_last_step": 3.148699856403425e-09,
+  "wall_s": 7.583474159240723
+ },
+ {
+  "case": "coarse mesh",
+  "h_mm": [
+   2.0,
+   3.0,
+   5.0
+  ],
+  "z_below": 0.08,
+  "z_above": 0.12,
+  "supg": true,
+  "elements": 2296,
+  "unknowns": 10705,
+  "F": 0.10159948932708304,
+  "F_ref": 0.10168598082075822,
+  "rel_error": -0.0008505744152444983,
+  "change_last_step": 3.1616246287669014e-09,
+  "wall_s": 0.6677565574645996
+ }
+]
