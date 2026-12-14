@@ -1,5 +1,14 @@
 # Pinned results (finite volume)
 
+## v5: container bottom and body shapes (2026-12-14 afternoon)
+
+- Container bottom (`--bottom 0.10`; runs `bot_newt0.242_mu0.05`, `bot2_es6_*`; figure `bottom_approach.png`): every WC run
+  brakes once, abruptly, at a gap of ~1.2–1.5 cm (h = 1.25 mm; ~20 % lower at h = 0.625 mm), then creeps at ~0.01 m/s.
+  The Newtonian control does not brake. No genuine re-acceleration (the small spikes repeat every grid cell: numerical).
+  Write-up: `docs/stop-go-near-bottom.md`.
+- Body shapes, R = 2 cm, mu = 50 g (`shp_R2_*`): sphere 3.8 Hz; flat cylinder (L = 4 cm) 3.8 Hz; long rod 2.9 Hz
+  (flat tip) / 2.7 Hz (round tip). Write-up: `docs/shape-study.md`.
+
 ## v4: oscillation without wall contact (2026-12-14 ~06:55)
 
 Does the oscillation need the jammed band to bridge to the container wall? No.
