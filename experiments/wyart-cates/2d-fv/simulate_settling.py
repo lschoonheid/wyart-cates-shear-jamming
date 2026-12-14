@@ -41,6 +41,9 @@ def main():
     ap.add_argument("--ell-mode", default="stress", help="stress (default) or fhat (old variant)")
     ap.add_argument("--newtonian", type=float, default=0.0, help="> 0: Newtonian fluid with this viscosity [Pa s] (check)")
     ap.add_argument("--U0", type=float, default=0.0, help="initial speed of the ball [m/s]")
+    ap.add_argument("--shape", default="sphere", help="sphere, cylinder, rod or capped_rod (see ballsolver.Params)")
+    ap.add_argument("--R", type=float, default=0.02, help="body radius [m]")
+    ap.add_argument("--L", type=float, default=0.04, help="length of the cylinder shape [m]")
     ap.add_argument("--bottom", type=float, default=0.0,
                     help="> 0: container bottom this far below the ball centre at t = 0 [m]; z-below is raised to fit it; "
                          "the run stops when the gap between ball and bottom is < 2 h")
@@ -52,7 +55,7 @@ def main():
     p = Params(phi=a.phi, mu=a.mu, h=a.h * 1e-3, geometry=a.geometry, eta_max_ratio=a.eta_max,
                t_r=a.t_r, gamma0=a.gamma0, eta_s=a.eta_s, dt_max=a.dt_max, ell=a.ell * 1e-3, Rc=a.Rc,
                z_below=a.z_below, z_above=a.z_above, node_mean=a.node_mean, ell_mode=a.ell_mode,
-               newtonian_eta=a.newtonian, bottom=a.bottom)
+               newtonian_eta=a.newtonian, bottom=a.bottom, shape=a.shape, R=a.R, L=a.L)
     if a.bottom > 0:
         p.z_below = max(p.z_below, a.bottom + 2 * p.h)
     s = Solver(p)

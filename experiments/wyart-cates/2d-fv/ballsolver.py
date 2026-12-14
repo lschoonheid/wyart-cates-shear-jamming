@@ -6,6 +6,7 @@ Frame:    the frame of the ball. The ball is at rest at (r, z) = (0, 0). It fall
           Thus the suspension enters at the bottom with the upward velocity U, the container wall moves upwards with U,
           and the fluid feels the fictitious force rho dU/dt (upwards).
 Geometry: "axi":    a sphere of radius R on the axis of a cylinder of radius Rc (coordinates r, z).
+          (Params.shape: also a flat-ended cylinder, a long rod with a flat tip, or a rod with a hemispherical tip.)
           "planar": a cylinder of radius R in a channel of half-width Rc (coordinates x, z), with a symmetry plane at x = 0.
 Units:    SI.
 Equations (suspension of uniform density rho, incompressible):
@@ -27,7 +28,7 @@ Numerics:
     - boundaries: inflow at the bottom (w = U, u = 0, f = 0), wall at r = Rc (w = U, u = 0), outflow at the top (no stress)
     - optional container bottom (Params.bottom > 0): a solid floor at z_b(t), initially -bottom, that moves up with U in the
       ball frame (dz_b/dt = U). Penalization towards (u, w) = (0, U) with a sub-cell volume fraction chi, so the floor moves
-      smoothly through the grid; f = 0 in the floor; the nonlocal smoothing has zero flux at the floor.
+      smoothly through the grid; f is carried along in the floor (no reset); the nonlocal smoothing has zero flux at the floor.
       Below the floor the inflow is the floor itself, so the upward flux U A is carried by the floor (closed container).
 """
 from dataclasses import dataclass, field
@@ -54,7 +55,11 @@ class Params:
     newtonian_eta: float = 0.0   # > 0: constant viscosity, no WC model (for validation)
     # ball and container
     geometry: str = "axi"        # "axi" or "planar"
-    R: float = 0.02              # ball radius
+    R: float = 0.02              # ball radius (other shapes: body radius)
+    shape: str = "sphere"        # "sphere"; "cylinder": flat-ended cylinder of length L centred at 0;
+                                 # "rod": flat tip at z = 0, extends through the top of the domain;
+                                 # "capped_rod": rod with a hemispherical tip (centre of the hemisphere at z = 0)
+    L: float = 0.04              # length of the "cylinder" shape
     Rc: float = 0.06             # container radius (planar: half-width)
     mu: float = 0.02             # buoyancy-corrected mass (planar: per unit length)
     g: float = 9.81
@@ -190,13 +195,28 @@ class Solver:
         # inside the ball
         inside = np.zeros(self.n, bool)
         R_mask = p.R + p.mask_shift * h
-        inside[self.iu(Iu, Ju)] = self.rf[Iu] ** 2 + self.zc[Ju] ** 2 < R_mask ** 2
-        inside[self.iw(Iw, Jw)] = self.rc[Iw] ** 2 + self.zf[Jw] ** 2 < R_mask ** 2
+        inside[self.iu(Iu, Ju)] = self.in_body(self.rf[Iu], self.zc[Ju], p.mask_shift * h)
+        inside[self.iw(Iw, Jw)] = self.in_body(self.rc[Iw], self.zf[Jw], p.mask_shift * h)
         self.inside = inside
-        self.in_ball_cells = (self.rc[:, None] ** 2 + self.zc[None, :] ** 2 < p.R ** 2)
-        self.fluid_cells = (self.rc[:, None] ** 2 + self.zc[None, :] ** 2 >= R_mask ** 2)
+        rr, zz = self.rc[:, None], self.zc[None, :]
+        self.in_ball_cells = self.in_body(rr, zz, 0.0)
+        self.fluid_cells = ~self.in_body(rr, zz, p.mask_shift * h)
         mask = self.fluid_cells.ravel() if p.ell_mode == "stress" else None
         self.smooth = splu(self.helmholtz(p.ell, mask).tocsc()) if p.ell > 0 else None
+
+    def in_body(self, r, z, grow):
+        """True where (r, z) lies inside the body grown by `grow` (the mask shift)."""
+        p = self.p
+        Rg = p.R + grow
+        if p.shape == "sphere":
+            return r ** 2 + z ** 2 < Rg ** 2
+        if p.shape == "cylinder":
+            return (r < Rg) & (np.abs(z) < 0.5 * p.L + grow)
+        if p.shape == "rod":
+            return (r < Rg) & (z > -grow)
+        if p.shape == "capped_rod":
+            return ((r < Rg) & (z > 0)) | (r ** 2 + z ** 2 < Rg ** 2)
+        raise ValueError(p.shape)
 
     def helmholtz(self, ell, mask=None):
         """Matrix of (1 - ell^2 lap) on the cells, zero normal gradient on all boundaries (axisymmetric or planar Laplacian).
@@ -402,9 +422,8 @@ class Solver:
         f = np.clip(f, 0.0, 1.0)
         f[self.in_ball_cells] = 0.0
         zb = None
-        if s.zb is not None:
-            f[:, self.zc < s.zb] = 0.0
-            zb = s.zb + U * dt                                 # the floor approaches the ball
+        if s.zb is not None:                               # f is not reset in the floor: zeroing a row each time the floor passes
+            zb = s.zb + U * dt                                 # a cell centre removed a row of the jammed layer (grid-periodic spikes)
         out = State(t=s.t + dt, U=U, x=x, f=f, zb=zb)
         diag = {"dt": dt, "F": F, "P": y[nf:], "gdot": gdot, "sigma": sigma, "eta": eta}
         return out, diag

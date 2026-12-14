@@ -1,3 +1,13 @@
+context/
+# *.png
+*.npz
+# Simulation output (regenerable; curated results live in */pinned/ and are tracked)
+experiments/wyart-cates/*/runs/
+experiments/wyart-cates/2d-lbm/settle_*
+experiments/wyart-cates/2d-lbm/frames_*.npz
+docs/animations/*.mp4
+docs/animations/*.gif
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

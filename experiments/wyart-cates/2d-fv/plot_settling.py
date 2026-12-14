@@ -16,6 +16,22 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
+def body_patches(p, R, color, **kw):
+    """Matplotlib patches of the body (cm, mirrored about r = 0) for Params.shape."""
+    shape, Rc = p.get("shape", "sphere"), R * 100
+    top = 100.0                                          # beyond any domain: the rod leaves through the top
+    if shape == "sphere":
+        return [plt.Circle((0, 0), Rc, color=color, **kw)]
+    if shape == "cylinder":
+        L = p["L"] * 100
+        return [plt.Rectangle((-Rc, -L / 2), 2 * Rc, L, color=color, **kw)]
+    if shape == "rod":
+        return [plt.Rectangle((-Rc, 0), 2 * Rc, top, color=color, **kw)]
+    if shape == "capped_rod":
+        return [plt.Rectangle((-Rc, 0), 2 * Rc, top, color=color, **kw), plt.Circle((0, 0), Rc, color=color, **kw)]
+    raise ValueError(shape)
+
+
 def oscillation_stats(t, U, start=0.5):
     """Mean, peak-to-peak and frequency of U over the part t > start * t_end (frequency from upward mean crossings)."""
     t, U = np.asarray(t), np.asarray(U)
@@ -64,7 +80,7 @@ def plot(path):
         full = np.concatenate([f[::-1], f], axis=0)       # mirror at the axis
         rr = np.concatenate([-rc[::-1], rc])
         a.pcolormesh(rr * 100, zc * 100, full.T, vmin=0, vmax=1, cmap="magma", shading="auto")
-        a.add_patch(plt.Circle((0, 0), R * 100, color="white"))
+        [a.add_patch(b) for b in body_patches(p, R, "white")]
         a.set(aspect="equal", xlabel="r (cm)", title=f"f, t = {snaps['t'][idx]:.3f} s", ylim=(-6, 10))
         if k == 0:
             a.set_ylabel("z (cm), ball frame")

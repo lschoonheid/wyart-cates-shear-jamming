@@ -7,8 +7,8 @@ Needs runs/<TAG>.json and runs/<TAG>_frames.npz (simulate_intruder.py --walls --
 Fixed lab view of the whole box (no re-centring), bottom and top walls drawn as grey bars.
 Disk colour: downward speed (from two consecutive frames) relative to the mean intruder speed in the bulk
 (gap > 2 intruder diameters); the intruder is dark grey. Red lines join touching disks (gap h < 0; frictional
-when mu > 0), and touching disks to the wall. Below: intruder speed and gap to the bottom wall; shaded where a
-path of touching contacts joins the intruder to the bottom wall ("bridge").
+when mu > 0), and touching disks to the wall. Below: intruder speed (solid), gap to the bottom wall (dashed) and
+the DEM force of the bottom wall on the disks under the intruder (|x - x_int| < 2R), in units of the weight W.
 """
 import argparse
 import json
@@ -48,7 +48,8 @@ def load(tag):
     U = -s["vy"] / m["v_scale"]
     gapD = s["gap"] / D
     bulk = gapD > 2
-    return dict(tag=tag, meta=m, t=s["t"] / m["t0_steps"], v=U, gap=s["gap"] / a, gapD=gapD, bridge=s["bridge"] > 0,
+    return dict(tag=tag, meta=m, t=s["t"] / m["t0_steps"], v=U, gap=s["gap"] / a, gapD=gapD,
+                fw=s["f_wall_strip"] / m["weight"],
                 umean=float(U[bulk][len(U[bulk]) // 5:].mean()) if bulk.sum() > 10 else float(np.abs(U).mean()),
                 ft=fr["t"] / m["t0_steps"], X=fr["x"], Y=fr["y"], r=fr["r"], lx=float(fr["lx"]),
                 y_lo=float(fr["y_lo"]), y_hi=float(fr["y_hi"]), a=a)
@@ -74,10 +75,11 @@ def main():
     n = len(runs)
     lx, ly = runs[0]["lx"], runs[0]["y_hi"] - runs[0]["y_lo"]
     a = runs[0]["a"]
-    fig = plt.figure(figsize=(3.4 * n + 1.6, 3.4 * ly / lx * 0.92 + 3.4))
-    gs = fig.add_gridspec(2, n, height_ratios=[ly / lx * 0.92, 0.85], hspace=0.18)
+    fig = plt.figure(figsize=(max(3.4 * n + 1.6, 7.5), 3.4 * ly / lx * 0.92 + 4.2))
+    gs = fig.add_gridspec(3, n, height_ratios=[ly / lx * 0.92, 0.6, 0.45], hspace=0.22)
     axu = fig.add_subplot(gs[1, :])
     axg = axu.twinx()
+    axf = fig.add_subplot(gs[2, :], sharex=axu)
     arts, boxes = [], []
     for k, R in enumerate(runs):
         ax = fig.add_subplot(gs[0, k])
@@ -105,19 +107,20 @@ def main():
         line, = axu.plot(R["t"], R["v"], lw=0.8, label=f"U, {R['tag']}")
         axg.plot(R["t"], R["gap"], lw=1.0, ls="--", color=line.get_color(), alpha=0.7)
         dot, = axu.plot([], [], "o", color=line.get_color(), ms=5)
-        br = R["bridge"]
-        if br.any():
-            axu.fill_between(R["t"], 0, 1, where=br, transform=axu.get_xaxis_transform(), color=line.get_color(),
-                             alpha=0.12, lw=0)
+        axf.plot(R["t"], R["fw"], lw=0.7, color=line.get_color())
         txt = ax.text(0.03, 0.985, "", transform=ax.transAxes, va="top", fontsize=7,
                       bbox=dict(fc="w", alpha=0.85, lw=0), zorder=5)
         arts.append((ec, lc, dot, txt))
         boxes.append(ax)
     cb = fig.colorbar(arts[0][0], ax=boxes, shrink=0.6, pad=0.02)
     cb.set_label("disk speed downward / mean bulk intruder speed", fontsize=8)
-    axu.set_xlabel("time  t / t0")
-    axu.set_ylabel("intruder speed  U / (a/t0)  (solid)")
-    axg.set_ylabel("gap to bottom wall / a  (dashed)")
+    axf.set_xlabel("time  t / t0")
+    axf.set_ylabel("F_wall / W", fontsize=8)
+    axf.set_ylim(-0.5, min(8.0, max(float(np.nanmax(R["fw"])) for R in runs) * 1.05))   # impact spikes clipped
+    axf.grid(alpha=0.3)
+    plt.setp(axu.get_xticklabels(), visible=False)
+    axu.set_ylabel("U / (a/t0)  (solid)", fontsize=8)
+    axg.set_ylabel("gap / a  (dashed)", fontsize=8)
     t_lo = min(R["ft"][R["f0"]] for R in runs)
     t_hi = max(R["ft"][R["f0"] + (nf - 1) * o.stride] for R in runs)
     axu.set_xlim(t_lo, t_hi)
@@ -126,8 +129,8 @@ def main():
     axu.grid(alpha=0.3)
     axg.set_ylim(bottom=0)
     m0 = runs[0]["meta"]
-    fig.suptitle(f"LBM-DEM, walls at bottom/top: {m0['n_disks']} disks, phi = {m0['phi']}, intruder radius "
-                 f"{m0['radius']:g} a (dark); shaded: touching-contact path intruder-bottom", fontsize=9)
+    fig.suptitle(f"LBM-DEM with bottom/top walls: {m0['n_disks']} disks, phi = {m0['phi']}, intruder (dark) "
+                 f"radius {m0['radius']:g} a; red: touching contacts", fontsize=9)
 
     def update(fi):
         out = []
@@ -149,8 +152,7 @@ def main():
             t = R["ft"][f]
             q = min(np.searchsorted(R["t"], t), len(R["t"]) - 1)
             dot.set_data([R["t"][q]], [R["v"][q]])
-            txt.set_text(f"t = {t:.0f} t0\nU = {R['v'][q]:.3f} a/t0\ngap = {R['gap'][q]:.2f} a"
-                         f"\nbridge: {'yes' if R['bridge'][q] else 'no'}")
+            txt.set_text(f"t = {t:.0f} t0\nU = {R['v'][q]:.3f} a/t0\ngap = {R['gap'][q]:.2f} a")
             out += [ec, lc, dot, txt]
         return out
 

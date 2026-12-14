@@ -41,6 +41,9 @@ CY = np.array([0, 0, 1, 0, -1, 1, 1, -1, -1], dtype=np.int64)
 W9 = np.array([4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36])
 OPP = np.array([0, 3, 4, 1, 2, 7, 8, 5, 6], dtype=np.int64)
 C_LUB = 3 * np.pi / (2 * np.sqrt(2))
+# NB: the 2D Reynolds-equation squeeze force between two cylinders (or cylinder and plane, R* = r) is
+# 3 sqrt(2) pi eta U (R*/h)^(3/2) = 4 C_LUB (...); validate_walls.py confirms that the resolved LBM drag follows
+# that value above h_c. Kept at C_LUB for consistency with the bulk runs; Sim(c_lub_mult=4) gives the theory value.
 Y_LO = -0.5   # bottom wall position (halfway bounce-back below fluid row 0); top wall at ny - 1/2
 
 

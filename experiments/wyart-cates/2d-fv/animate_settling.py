@@ -17,6 +17,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FFMpegWriter, FuncAnimation, PillowWriter
 
+from plot_settling import body_patches
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -49,7 +51,7 @@ def main():
                    extent=[xs[0], xs[-1], zs[0], zs[-1]], interpolation="bilinear")
     for xw in (xs[0], xs[-1]):
         ax.axvline(xw, color="0.6", lw=3)                       # container wall
-    ax.add_patch(plt.Circle((0, 0), R * 100, color="0.75", ec="k", lw=0.8, zorder=3))
+    [ax.add_patch(b) for b in body_patches(p, R, "0.75", ec="k", lw=0.8, zorder=3)]
     cont = [ax.contour(xs, zs, mirror(F[0]), levels=[f_jam], colors="cyan", linewidths=1.3)]
     ax.set_xlabel("r (cm)" if axi else "x (cm)")
     ax.set_ylabel("z - z_ball (cm)")
@@ -63,6 +65,7 @@ def main():
     if bottom > 0:                                      # container bottom, rises towards the ball in the ball frame
         floor = plt.Rectangle((xs[0], zs[0] - 1), xs[-1] - xs[0], 1, color="0.55", zorder=4)
         ax.add_patch(floor)
+        ax.set_ylim(zs[0], zs[-1])
         gap = np.array(d["gap"])
 
     axu = fig.add_subplot(gs[0, 1])
