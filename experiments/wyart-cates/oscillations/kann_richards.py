@@ -44,7 +44,9 @@ def steady_f(sigma, p):
 
 def viscosity(f, p):
     phi_J = p["phi_mu"] * f + p["phi_0"] * (1 - f)
-    x = min(p["phi"] / phi_J, 0.999999)  # so viscosity is 0 when phi > phi_J (jamming)
+    x = min(
+        p["phi"] / phi_J, 0.999999
+    )  # cap: when jammed (phi >= phi_J) eta stays finite, about 1e12 eta_s
     return p["eta_s"] * (1 - x) ** (-2)
 
 

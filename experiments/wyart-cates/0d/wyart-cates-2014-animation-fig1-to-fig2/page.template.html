@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Fig. 1 to Fig. 2: Wyart and Cates (2014)</title>
+<script>
+{{THEME_JS}}
+</script>
+<style>
+  :root { --surface: #fcfcfb; --panel: #f3f2ee; --ink: #0b0b0b; --ink2: #52514e; --muted: #85837d; --rule: #d9d8d3;
+          --curve: #b000b0; --up: #2a78d6; --down: #c2571f; --jam: #d93b3a; --fric: #12805a; }
+  html[data-theme="dark"] { color-scheme: dark;
+          --surface: #17181b; --panel: #222429; --ink: #e9e7e2; --ink2: #b3b0a8; --muted: #8b887f; --rule: #3c3f46;
+          --curve: #e46be4; --up: #6aa8f0; --down: #f0915a; --jam: #f06b6a; --fric: #3fc795; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--surface); color: var(--ink); display: flex; flex-direction: column;
+         font: 18px/1.5 "Charter", "Georgia", serif; }
+  main { width: min(1200px, 100vw); margin: 0 auto; padding: 14px 22px 46px; }
+  .head { display: flex; justify-content: space-between; gap: 20px; font: 13px/1.4 system-ui, sans-serif; color: var(--muted); }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 10px 0 4px; }
+  #text { margin: 0; min-height: 3em; max-width: 100ch; color: var(--ink2); }
+  #text b { color: var(--ink); }
+  #scene { display: block; width: 100%; height: auto; max-height: max(300px, calc(100vh - 290px)); }
+  .controls { display: flex; align-items: center; gap: 10px; font: 14px/1.4 system-ui, sans-serif; color: var(--ink2); }
+  .controls button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+  .controls button:hover { border-color: var(--ink2); }
+  .controls button:disabled { opacity: .4; cursor: default; }
+  #time { flex: 1; accent-color: var(--up); }
+  #count { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+  .keys { font: 12.5px/1.5 system-ui, sans-serif; color: var(--muted); margin: 8px 0 0; }
+  .dot { margin-left: -.46em; }                          /* the dot of gamma-dot, above the letter */
+  sub { line-height: 0; }
+  .th-btn { position: fixed; left: 16px; bottom: 14px; font: 13px/1.45 system-ui, sans-serif; padding: 3px 10px; cursor: pointer;
+            border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); color: var(--ink); }
+  /* scene */
+  #scene text { fill: var(--ink); font: 15px system-ui, sans-serif; }
+  #scene .i { font-family: "Charter", "Georgia", serif; font-style: italic; font-size: 19px; }
+  #scene .small { font-size: 13px; fill: var(--ink2); }
+  #scene .frame { fill: none; stroke: var(--ink2); stroke-width: 1; }
+  #scene .tick { stroke: var(--ink2); stroke-width: 1; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><span>M. Wyart and M. E. Cates, Phys. Rev. Lett. 112, 098302 (2014)</span></div>
+  <h1 id="title"></h1>
+  <p id="text" aria-live="polite"></p>
+  <svg id="scene" viewBox="0 0 1160 570" role="img" aria-label="Animation: the flow curves of Fig. 1 evolve into the phase diagram of Fig. 2"></svg>
+  <div class="controls">
+    <button id="prev" type="button">‹ Back</button>
+    <button id="play" type="button">Play all</button>
+    <button id="next" type="button">Next ›</button>
+    <input id="time" type="range" min="0" step="0.005" aria-label="Position in the animation">
+    <span id="count"></span>
+  </div>
+  <p class="keys">Keys: → or Space: next step. ←: one step back. P: play all or pause. R: repeat this step. You can also pull the slider.
+    The page calculates the curves from eqs. (3) and (4) of the paper. The two original figures are © 2014 American Physical Society.</p>
+</main>
+<script>
+const FIG1 = "{{FIG1}}";
+const FIG2 = "{{FIG2}}";
+</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>
