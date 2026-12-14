@@ -22,6 +22,8 @@ The particle panels are qualitative (2D, periodic box, intruder 1000x the fluid 
 disk radius, t0: viscous time scale of the repulsion). The colour is normalised by each run's own mean intruder
 speed, so the plug size can be compared between panels but the absolute speeds cannot (mu = 0 is ~5x faster).
 
+`preview/*.gif`: reduced GIFs of three of the MP4s for the top-level README (ffmpeg, 6–10 fps, 420–600 px wide).
+
 Regenerate:
 - `experiments/wyart-cates/2d-fv/animate_settling.py runs/<name>.json` (needs `simulate_settling.py --snapshots 300`)
 - `experiments/wyart-cates/2d-lbm/animate_frames.py frames_<tag>.npz` (needs `simulate_settling_cylinder_gpu.py --frames 300`)
