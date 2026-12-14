@@ -2,7 +2,15 @@
 
 Not a script: imported by validate_single_disk.py and simulate_intruder.py.
 
-Lattice units: grid spacing 1, LBM time step 1, fluid density 1. The box is periodic in x and y.
+Lattice units: grid spacing 1, LBM time step 1, fluid density 1. The box is periodic in x and y, or
+(walls=True) periodic in x with solid no-slip walls at the bottom and top.
+
+Walls (walls=True): fluid nodes iy = 0 .. ny-1; halfway bounce-back puts the walls at y = -1/2 and y = ny - 1/2
+          (Y_LO, Y_HI below), for the fluid and for the DEM. No vertical periodic images anywhere (solid mapping,
+          pair search, positions). Each disk interacts with each wall as with a flat body of infinite mass and
+          radius: same repulsion, lubrication and contact law with R* = r_i (lubrication: wall at rest, so only
+          the implicit diagonal term). The tangential spring of each disk-wall contact is kept in Sim.wt.
+          No body force: the walls carry the intruder weight (frame "walls").
 
 Fluid:    BGK collision, relaxation time TAU, viscosity nu = (TAU - 1/2) / 3.
 Coupling: partially saturated method (PSM) of Noble & Torczynski (1998), "superposition" collision.
@@ -33,6 +41,7 @@ CY = np.array([0, 0, 1, 0, -1, 1, 1, -1, -1], dtype=np.int64)
 W9 = np.array([4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36])
 OPP = np.array([0, 3, 4, 1, 2, 7, 8, 5, 6], dtype=np.int64)
 C_LUB = 3 * np.pi / (2 * np.sqrt(2))
+Y_LO = -0.5   # bottom wall position (halfway bounce-back below fluid row 0); top wall at ny - 1/2
 
 
 # ---------------------------------------------------------------- fluid
@@ -44,8 +53,9 @@ def init_fluid(nx, ny):
 
 
 @njit(parallel=True, cache=True)
-def map_disks(x, y, rh, sid, seps):
-    """Solid fraction of each node: up to 2 disks per node (ids in sid, fractions in seps)."""
+def map_disks(x, y, rh, sid, seps, walls=False):
+    """Solid fraction of each node: up to 2 disks per node (ids in sid, fractions in seps).
+    walls: rows outside 0 .. ny-1 are not wrapped (they are behind a wall)."""
     ny, nx = sid.shape[1], sid.shape[2]
     for iy in prange(ny):
         for ix in range(nx):
@@ -60,6 +70,8 @@ def map_disks(x, y, rh, sid, seps):
         y0 = int(np.floor(y[p] - r - 1))
         y1 = int(np.ceil(y[p] + r + 1))
         for jy in range(y0, y1 + 1):
+            if walls and (jy < 0 or jy >= ny):
+                continue
             iy = jy % ny
             dy = jy - y[p]
             for jx in range(x0, x1 + 1):
@@ -84,8 +96,9 @@ def map_disks(x, y, rh, sid, seps):
 
 
 @njit(parallel=True, fastmath=True, cache=True)
-def collide_stream(f, fn, sid, seps, px, py, pvx, pvy, pom, tau, by, fnode):
-    """One PSM collision and push streaming step. Writes the force of each node on its disks in fnode."""
+def collide_stream(f, fn, sid, seps, px, py, pvx, pvy, pom, tau, by, fnode, walls=False, bx=0.0):
+    """One PSM collision and push streaming step. Writes the force of each node on its disks in fnode.
+    by, bx: body force density (y, x). walls: halfway bounce-back at y = -1/2 and ny - 1/2."""
     ny, nx = f.shape[1], f.shape[2]
     om = 1.0 / tau
     for iy in prange(ny):
@@ -107,9 +120,10 @@ def collide_stream(f, fn, sid, seps, px, py, pvx, pvy, pom, tau, by, fnode):
             ux = mx / rho
             uy = my / rho
             uyf = uy + tau * by / rho
-            usq = ux * ux + uyf * uyf
+            uxf = ux + tau * bx / rho
+            usq = uxf * uxf + uyf * uyf
             for i in range(9):
-                cu = CX[i] * ux + CY[i] * uyf
+                cu = CX[i] * uxf + CY[i] * uyf
                 feqf[i] = W9[i] * rho * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * usq)
             s0 = sid[0, iy, ix]
             if s0 < 0:
@@ -161,7 +175,11 @@ def collide_stream(f, fn, sid, seps, px, py, pvx, pvy, pom, tau, by, fnode):
                 elif jx >= nx:
                     jx -= nx
                 jy = iy + CY[i]
-                if jy < 0:
+                if walls:
+                    if jy < 0 or jy >= ny:   # bounce back: comes back to this node, reversed
+                        fn[OPP[i], iy, ix] = out[i]
+                        continue
+                elif jy < 0:
                     jy += ny
                 elif jy >= ny:
                     jy -= ny
@@ -169,7 +187,7 @@ def collide_stream(f, fn, sid, seps, px, py, pvx, pvy, pom, tau, by, fnode):
 
 
 @njit(parallel=True, cache=True)
-def gather_forces(x, y, rh, sid, fnode, fh, th):
+def gather_forces(x, y, rh, sid, fnode, fh, th, walls=False):
     """Hydrodynamic force and torque on each disk: sum of its node forces."""
     ny, nx = sid.shape[1], sid.shape[2]
     for p in prange(x.shape[0]):
@@ -182,6 +200,8 @@ def gather_forces(x, y, rh, sid, fnode, fh, th):
         fy = 0.0
         tq = 0.0
         for jy in range(y0, y1 + 1):
+            if walls and (jy < 0 or jy >= ny):
+                continue
             iy = jy % ny
             dy = jy - y[p]
             for jx in range(x0, x1 + 1):
@@ -222,8 +242,11 @@ def fluid_area_and_momentum(sid, seps, f, tau):
 
 # ---------------------------------------------------------------- DEM
 @njit(cache=True)
-def build_pairs(x, y, r, lx, ly, gap_cut, old_start, old_j, old_tx, old_ty):
-    """Neighbour pairs (i < j) with gap < gap_cut, in CSR order of i. Carries the tangential spring over."""
+def build_pairs(x, y, r, lx, ly, gap_cut, old_start, old_j, old_tx, old_ty, ly_img=0.0):
+    """Neighbour pairs (i < j) with gap < gap_cut, in CSR order of i. Carries the tangential spring over.
+    ly_img: period used for the minimum image in y (0: ly; a huge value: no vertical images, walls)."""
+    if ly_img == 0.0:
+        ly_img = ly
     n = x.shape[0]
     rmax = r[1:].max()
     cell = 2 * rmax + gap_cut
@@ -269,7 +292,7 @@ def build_pairs(x, y, r, lx, ly, gap_cut, old_start, old_j, old_tx, old_ty):
             dx = x[j] - x[i]
             dx -= lx * np.floor(dx / lx + 0.5)
             dy = y[j] - y[i]
-            dy -= ly * np.floor(dy / ly + 0.5)
+            dy -= ly_img * np.floor(dy / ly_img + 0.5)
             h = np.sqrt(dx * dx + dy * dy) - r[i] - r[j]
             if h < gap_cut:
                 if m >= cap:
@@ -294,8 +317,12 @@ def build_pairs(x, y, r, lx, ly, gap_cut, old_start, old_j, old_tx, old_ty):
 
 @njit(cache=True)
 def dem_substeps(x, y, vx, vy, om, yun, r, m, inertia, fh, th, ext_y, start, pj, tx, ty,
-                 lx, ly, nsub, dt, a, fr, lam, eta, h_min, h_c, kn, kt, gn_frac, mu, diag):
+                 lx, ly, nsub, dt, a, fr, lam, eta, h_min, h_c, kn, kt, gn_frac, mu, diag,
+                 walls, y_lo, y_hi, wt, c_lub):
     """Advance the disks by nsub DEM sub-steps of length dt. Hydrodynamic force fh, th is held fixed.
+
+    walls: flat walls at y = y_lo and y_hi (no vertical images); wt[i, w, :] tangential spring of disk i on
+    wall w (0 bottom, 1 top). c_lub: prefactor of the lubrication law (C_LUB by default).
 
     diag (filled at the last sub-step):
       0..3  y force on the intruder: contact normal, contact tangential, repulsion, lubrication
@@ -305,7 +332,13 @@ def dem_substeps(x, y, vx, vy, om, yun, r, m, inertia, fh, th, ext_y, start, pj,
       9     sliding contacts (|F_t| = mu F_n) in the ring
       10    mean contact normal force near the intruder (ring), in units of F_R
       11    max overlap / a
+      walls only (forces of the wall on the disks, y component: repulsion + contact + lubrication):
+      12    bottom wall, all disks           13  bottom wall, disks with |x - x_intruder| < 2 R
+      14    disks touching the bottom wall (h < 0)   15  the same, |x - x_intruder| < 2 R
+      16    bottom wall on the intruder itself       17  top wall, all disks
+      18    max overlap with a wall / a
     """
+    ly_img = 1e30 if walls else ly
     n = x.shape[0]
     npair = pj.shape[0]
     fx = np.zeros(n)
@@ -341,7 +374,7 @@ def dem_substeps(x, y, vx, vy, om, yun, r, m, inertia, fh, th, ext_y, start, pj,
             dx = x[j] - x[i]
             dx -= lx * np.floor(dx / lx + 0.5)
             dy = y[j] - y[i]
-            dy -= ly * np.floor(dy / ly + 0.5)
+            dy -= ly_img * np.floor(dy / ly_img + 0.5)
             d = np.sqrt(dx * dx + dy * dy)
             nx_ = dx / d
             ny_ = dy / d
@@ -358,7 +391,7 @@ def dem_substeps(x, y, vx, vy, om, yun, r, m, inertia, fh, th, ext_y, start, pj,
             xi = 0.0
             if h < h_c:
                 he = h if h > h_min else h_min
-                xi = C_LUB * eta * ((rs / he) ** 1.5 - (rs / h_c) ** 1.5)
+                xi = c_lub * eta * ((rs / he) ** 1.5 - (rs / h_c) ** 1.5)
                 xxx[i] += xi * nx_ * nx_
                 xxy[i] += xi * nx_ * ny_
                 xyy[i] += xi * ny_ * ny_
@@ -435,7 +468,7 @@ def dem_substeps(x, y, vx, vy, om, yun, r, m, inertia, fh, th, ext_y, start, pj,
                         mxp = x[i] + 0.5 * dx - x[0]
                         mxp -= lx * np.floor(mxp / lx + 0.5)
                         myp = y[i] + 0.5 * dy - y[0]
-                        myp -= ly * np.floor(myp / ly + 0.5)
+                        myp -= ly_img * np.floor(myp / ly_img + 0.5)
                         inring = mxp * mxp + myp * myp < ring * ring
                         diag[8] += 1
                         if h < 0:
@@ -449,6 +482,71 @@ def dem_substeps(x, y, vx, vy, om, yun, r, m, inertia, fh, th, ext_y, start, pj,
                                 diag[10] += fcn / fr
                                 if slide:
                                     diag[9] += 1
+        if walls:
+            for i in range(n):
+                for w in range(2):
+                    if w == 0:
+                        h = y[i] - r[i] - y_lo
+                        nw = -1.0          # unit normal from the disk centre to the wall (y component)
+                    else:
+                        h = y_hi - y[i] - r[i]
+                        nw = 1.0
+                    if h >= h_c:
+                        wt[i, w, 0] = 0.0
+                        wt[i, w, 1] = 0.0
+                        continue
+                    rs = r[i]
+                    frij = fr * 2 * rs / a
+                    frep = frij * np.exp(-h / lam) if h > 0 else frij
+                    fwy = -frep * nw          # y force of the wall on the disk
+                    he = h if h > h_min else h_min
+                    xi = c_lub * eta * ((rs / he) ** 1.5 - (rs / h_c) ** 1.5)
+                    xyy[i] += xi               # wall at rest: implicit term only (normal along y)
+                    if h < 0:
+                        # contact point velocity relative to the wall, tangent t = (-nw, 0)
+                        rvx = -vx[i] - om[i] * r[i] * (-nw)
+                        rvy = -vy[i]
+                        vn = rvy * nw
+                        gn = gn_frac * 2 * np.sqrt(kn * m[i])
+                        fs = kn * (-h)
+                        fcn = fs - gn * vn
+                        if fcn < 0:
+                            fcn = 0.0
+                        ftx = 0.0
+                        if mu > 0:
+                            sx = wt[i, w, 0] + rvx * dt
+                            fmax = mu * fs
+                            if kt * abs(sx) > fmax:
+                                sx = fmax / kt * np.sign(sx)
+                            wt[i, w, 0] = sx
+                            ftx = kt * sx
+                        else:
+                            wt[i, w, 0] = 0.0
+                        fwy += -fcn * nw
+                        fx[i] += ftx
+                        tq[i] += r[i] * (-nw * ftx)
+                        if last and -h / a > diag[18]:
+                            diag[18] = -h / a
+                    else:
+                        wt[i, w, 0] = 0.0
+                    fy[i] += fwy
+                    if last:
+                        fl = fwy - xi * vy[i]   # include the (implicit) lubrication force, at the current velocity
+                        if w == 0:
+                            diag[12] += fl
+                            ddx = x[i] - x[0]
+                            ddx -= lx * np.floor(ddx / lx + 0.5)
+                            near = abs(ddx) < 2 * r[0]
+                            if near:
+                                diag[13] += fl
+                            if h < 0:
+                                diag[14] += 1
+                                if near:
+                                    diag[15] += 1
+                            if i == 0:
+                                diag[16] += fl
+                        else:
+                            diag[17] += fl
         if last and diag[5] > 0:
             diag[10] /= diag[5]
         # velocity update: (m + dt Xi) v' = m v + dt (F + E)
@@ -469,17 +567,19 @@ def dem_substeps(x, y, vx, vy, om, yun, r, m, inertia, fh, th, ext_y, start, pj,
                 x[i] += lx
             elif x[i] >= lx:
                 x[i] -= lx
-            if y[i] < 0:
-                y[i] += ly
-            elif y[i] >= ly:
-                y[i] -= ly
+            if not walls:
+                if y[i] < 0:
+                    y[i] += ly
+                elif y[i] >= ly:
+                    y[i] -= ly
 
 
 # ---------------------------------------------------------------- packing
 @njit(parallel=True, cache=True)
-def _soft_forces(x, y, r, lx, ly, fx, fy):
+def _soft_forces(x, y, r, lx, ly, fx, fy, walls, y_lo, y_hi):
+    """Harmonic overlap forces (periodic in x; in y periodic, or flat walls at y_lo, y_hi)."""
     n = x.shape[0]
-    maxov = 0.0
+    ly_img = 1e30 if walls else ly
     for i in prange(n):
         gx = 0.0
         gy = 0.0
@@ -489,7 +589,7 @@ def _soft_forces(x, y, r, lx, ly, fx, fy):
             dx = x[j] - x[i]
             dx -= lx * np.floor(dx / lx + 0.5)
             dy = y[j] - y[i]
-            dy -= ly * np.floor(dy / ly + 0.5)
+            dy -= ly_img * np.floor(dy / ly_img + 0.5)
             s = r[i] + r[j]
             d2 = dx * dx + dy * dy
             if d2 < s * s:
@@ -497,23 +597,30 @@ def _soft_forces(x, y, r, lx, ly, fx, fy):
                 ov = s - d
                 gx -= ov * dx / d
                 gy -= ov * dy / d
+        if walls:
+            ov = y_lo + r[i] - y[i]
+            if ov > 0:
+                gy += ov
+            ov = y[i] + r[i] - y_hi
+            if ov > 0:
+                gy -= ov
         fx[i] = gx
         fy[i] = gy
-    for i in range(n):
-        pass
-    return maxov
 
 
 @njit(cache=True)
-def _max_overlap(x, y, r, lx, ly):
+def _max_overlap(x, y, r, lx, ly, walls, y_lo, y_hi):
     n = x.shape[0]
+    ly_img = 1e30 if walls else ly
     mo = 0.0
     for i in range(n):
+        if walls:
+            mo = max(mo, y_lo + r[i] - y[i], y[i] + r[i] - y_hi)
         for j in range(i + 1, n):
             dx = x[j] - x[i]
             dx -= lx * np.floor(dx / lx + 0.5)
             dy = y[j] - y[i]
-            dy -= ly * np.floor(dy / ly + 0.5)
+            dy -= ly_img * np.floor(dy / ly_img + 0.5)
             ov = r[i] + r[j] - np.sqrt(dx * dx + dy * dy)
             if ov > mo:
                 mo = ov
@@ -521,7 +628,7 @@ def _max_overlap(x, y, r, lx, ly):
 
 
 @njit(cache=True)
-def _relax(x, y, r, r_target, lx, ly, n_grow, n_relax, step):
+def _relax(x, y, r, r_target, lx, ly, n_grow, n_relax, step, walls, y_lo, y_hi):
     n = x.shape[0]
     fx = np.zeros(n)
     fy = np.zeros(n)
@@ -531,17 +638,25 @@ def _relax(x, y, r, r_target, lx, ly, n_grow, n_relax, step):
         for i in range(n):
             rr[i] = r_target[i] * s
         rr[0] = r_target[0]
-        _soft_forces(x, y, rr, lx, ly, fx, fy)
+        _soft_forces(x, y, rr, lx, ly, fx, fy, walls, y_lo, y_hi)
         for i in range(1, n):
             x[i] = (x[i] + step * fx[i]) % lx
-            y[i] = (y[i] + step * fy[i]) % ly
+            if walls:
+                y[i] = min(max(y[i] + step * fy[i], y_lo), y_hi)
+            else:
+                y[i] = (y[i] + step * fy[i]) % ly
     return rr
 
 
-def make_packing(lx, ly, a, ratio, r_int, phi, seed, inflate=1.01):
+def make_packing(lx, ly, a, ratio, r_int, phi, seed, inflate=1.01, walls=False, y_int=None):
     """Random bidisperse packing (50/50 by number, radii a and ratio*a) at area fraction phi of the
-    small disks in the box minus the intruder. The intruder (disk 0) sits at (lx/2, 0.75 ly)."""
+    small disks in the box minus the intruder. The intruder (disk 0) sits at (lx/2, y_int), default 0.75 ly.
+    walls: flat walls at y = Y_LO and ly + Y_LO (bottom/top fluid walls of a box with ly rows); the box area
+    lx * ly is the area between the walls. Returns x, y, r and the max overlap (disk-disk and disk-wall)."""
     rng = np.random.default_rng(seed)
+    y_lo, y_hi = (Y_LO, ly + Y_LO) if walls else (0.0, ly)
+    if y_int is None:
+        y_int = 0.75 * ly
     area = lx * ly - np.pi * r_int**2
     mean_a = np.pi * a**2 * (1 + ratio**2) / 2
     n_small = int(round(phi * area / mean_a))
@@ -550,29 +665,32 @@ def make_packing(lx, ly, a, ratio, r_int, phi, seed, inflate=1.01):
     r = np.concatenate([[r_int], radii]).astype(float)
     x = np.empty(n_small + 1)
     y = np.empty(n_small + 1)
-    x[0], y[0] = lx / 2, 0.75 * ly
+    x[0], y[0] = lx / 2, y_int
     k = 1
     while k <= n_small:
-        px, py = rng.uniform(0, lx), rng.uniform(0, ly)
+        px, py = rng.uniform(0, lx), rng.uniform(y_lo, y_hi)
         dx = px - x[0]
-        dy = (py - y[0] + ly / 2) % ly - ly / 2
+        dy = py - y[0] if walls else (py - y[0] + ly / 2) % ly - ly / 2
         if dx * dx + dy * dy > (r_int + ratio * a) ** 2:
             x[k], y[k] = px, py
             k += 1
     r_t = r * inflate
     r_t[0] = r[0] * inflate
-    _relax(x, y, r_t.copy(), r_t, lx, ly, 3000, 3000, 0.2)
-    ov = _max_overlap(x, y, r, lx, ly)
+    _relax(x, y, r_t.copy(), r_t, lx, ly, 3000, 3000, 0.2, walls, y_lo, y_hi)
+    ov = _max_overlap(x, y, r, lx, ly, walls, y_lo, y_hi)
     return x, y, r, ov
 
 
-# ---------------------------------------------------------------- driver
 class Sim:
-    """State and parameters of one LBM-DEM run. Disk 0 is the intruder."""
+    """State and parameters of one LBM-DEM run. Disk 0 is the intruder.
+
+    frame: "zero_momentum" or "suspension" (periodic box, see _body_force_density) or "walls" (no-slip walls at
+    y = Y_LO and ny + Y_LO, no body force; the walls carry the weight). c_lub_mult multiplies the lubrication
+    prefactor C_LUB (sensitivity checks)."""
 
     def __init__(self, nx, ny, x, y, r, rho_p, rho_int, weight, tau=1.0, shrink=0.8, a=4.0,
                  fr=1e-3, lam=0.08, h_min=0.04, h_c=2.0, kn=0.5, kt_frac=0.5, gn_frac=0.2,
-                 mu=1.0, nsub=4, lub=True, backend="cpu", frame="zero_momentum"):
+                 mu=1.0, nsub=4, lub=True, backend="cpu", frame="zero_momentum", c_lub_mult=1.0):
         self.nx, self.ny = nx, ny
         self.lx, self.ly = float(nx), float(ny)
         self.x, self.y = x.astype(float).copy(), y.astype(float).copy()
@@ -595,9 +713,14 @@ class Sim:
         self.lub = lub
         self.weight = weight
         self.backend = backend
+        self.walls = frame == "walls"
+        self.y_lo, self.y_hi = Y_LO, ny + Y_LO
+        self.wt = np.zeros((self.n, 2, 2))
+        self.c_lub = C_LUB * c_lub_mult
         if backend == "gpu":
             from lbm_gpu import FluidGPU
-            self.gpu = FluidGPU(nx, ny, self.n, tau, self.rh[1:].max() if self.n > 1 else 1.0, self.rh[0])
+            self.gpu = FluidGPU(nx, ny, self.n, tau, self.rh[1:].max() if self.n > 1 else 1.0, self.rh[0],
+                                walls=self.walls)
         else:
             self.f = init_fluid(nx, ny)
             self.fn = np.empty_like(self.f)
@@ -611,8 +734,8 @@ class Sim:
         self.pj = np.zeros(0, dtype=np.int64)
         self.tx = np.zeros(0)
         self.ty = np.zeros(0)
-        self.diag = np.zeros(12)
-        self.by = weight / (nx * ny)
+        self.diag = np.zeros(19)
+        self.by = 0.0 if self.walls else weight / (nx * ny)
         self.frame = frame
         self.f_int = weight          # y force of the suspension on the intruder (previous step)
         self.relax_frame = 2000.0    # steps; feedback that keeps the suspension momentum at zero
@@ -649,28 +772,32 @@ class Sim:
                        changes by -W + (force of the suspension on it).
         afl = sum over nodes of (1 - B), the share of b that the fluid receives.
         """
+        if self.frame == "walls":
+            return 0.0
         if self.frame == "zero_momentum":
             return self.weight / (afl + self.ah.sum())
         p_rest = float((self.m[1:] * self.vy[1:]).sum()) + self.u_fluid * (self.lx * self.ly - self.ah[1:].sum())
         return (self.f_int - p_rest / self.relax_frame) / (afl + self.ah[1:].sum())
 
     def _fluid_step_cpu(self):
-        map_disks(self.x, self.y, self.rh, self.sid, self.seps)
+        map_disks(self.x, self.y, self.rh, self.sid, self.seps, self.walls)
         afl, self.u_fluid = fluid_area_and_momentum(self.sid, self.seps, self.f, self.tau)
         self.by = self._body_force_density(afl)
         collide_stream(self.f, self.fn, self.sid, self.seps, self.x, self.y, self.vx, self.vy, self.om,
-                       self.tau, self.by, self.fnode)
+                       self.tau, self.by, self.fnode, self.walls)
         self.f, self.fn = self.fn, self.f
-        gather_forces(self.x, self.y, self.rh, self.sid, self.fnode, self.fh, self.th)
+        gather_forces(self.x, self.y, self.rh, self.sid, self.fnode, self.fh, self.th, self.walls)
         return self.by
 
     def _dem(self, ext):
         if self.n > 1:
             self.start, self.pj, self.tx, self.ty = build_pairs(
-                self.x, self.y, self.r, self.lx, self.ly, self.h_c + 0.5, self.start, self.pj, self.tx, self.ty)
+                self.x, self.y, self.r, self.lx, self.ly, self.h_c + 0.5, self.start, self.pj, self.tx, self.ty,
+                1e30 if self.walls else self.ly)
         dt = 1.0 / self.nsub
         eta_lub = self.eta if self.lub else 0.0
         dem_substeps(self.x, self.y, self.vx, self.vy, self.om, self.yun, self.r, self.m, self.inertia,
                      self.fh, self.th, ext, self.start, self.pj, self.tx, self.ty, self.lx, self.ly,
                      self.nsub, dt, self.a, self.fr, self.lam, eta_lub, self.h_min, self.h_c,
-                     self.kn, self.kt, self.gn_frac, self.mu, self.diag)
+                     self.kn, self.kt, self.gn_frac, self.mu, self.diag,
+                     self.walls, self.y_lo, self.y_hi, self.wt, self.c_lub)

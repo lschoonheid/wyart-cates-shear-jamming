@@ -4,6 +4,9 @@ Not a script: imported by lbmdem.Sim when backend="gpu". Same model as the numba
 Single precision; the populations are stored as deviations from the rest weights (f - w_i) to keep
 small velocities and the small body force resolved. Only disk positions/velocities go to the GPU and only
 forces come back each step, so the DEM can stay on the CPU.
+
+walls=True: no-slip walls at y = -1/2 and ny - 1/2 (halfway bounce-back; x stays periodic); disk nodes behind
+a wall are not mapped. A compile-time switch (ti.static), so the periodic kernel is unchanged.
 """
 import numpy as np
 import taichi as ti
@@ -20,8 +23,9 @@ def init():
 
 @ti.data_oriented
 class FluidGPU:
-    def __init__(self, nx, ny, n, tau, rh_small_max, rh_int):
+    def __init__(self, nx, ny, n, tau, rh_small_max, rh_int, walls=False):
         init()
+        self.walls = bool(walls)
         self.bs = 2 * int(np.ceil(rh_small_max)) + 4   # node box side for a small disk
         self.bi = 2 * int(np.ceil(rh_int)) + 4
         self.nx, self.ny, self.n, self.tau = nx, ny, n, tau
@@ -68,6 +72,9 @@ class FluidGPU:
         dx = jx - x
         dy = jy - y
         e = 0.5 - (ti.sqrt(dx * dx + dy * dy) - r)
+        if ti.static(self.walls):
+            if jy < 0 or jy >= self.ny:
+                e = 0.0
         if e > 0.0:
             e = ti.min(e, 1.0)
             k = ti.atomic_add(self.cnt[iy, ix], 1)
@@ -76,7 +83,7 @@ class FluidGPU:
                 self.seps[k, iy, ix] = e
 
     @ti.kernel
-    def collide_stream(self, by: ti.f32, src: ti.i32, do_max: ti.i32):
+    def collide_stream(self, by: ti.f32, bx: ti.f32, src: ti.i32, do_max: ti.i32):
         tau = ti.static(self.tau)
         om = 1.0 / tau
         nx = self.nx
@@ -103,7 +110,8 @@ class FluidGPU:
             ux = mx / rho
             uy = my / rho
             uyf = uy + tau * by / rho
-            usq = ux * ux + uyf * uyf
+            uxf = ux + tau * bx / rho
+            usq = uxf * uxf + uyf * uyf
             out = ti.Vector([0.0] * 9)
             s0 = self.sid[0, iy, ix]
             et = self.seps[0, iy, ix] + self.seps[1, iy, ix]
@@ -117,7 +125,7 @@ class FluidGPU:
             if s0 < 0:
                 ti.atomic_add(self.red[0], 1.0)
                 for i in ti.static(range(9)):
-                    cu = self.cx[i] * ux + self.cy[i] * uyf
+                    cu = self.cx[i] * uxf + self.cy[i] * uyf
                     feq = self.w[i] * rho * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * usq)
                     out[i] = fl[i] - om * (fl[i] - feq)
             else:
@@ -126,7 +134,7 @@ class FluidGPU:
                 usq0 = ux * ux + uy * uy
                 fequ = ti.Vector([0.0] * 9)
                 for i in ti.static(range(9)):
-                    cu = self.cx[i] * ux + self.cy[i] * uyf
+                    cu = self.cx[i] * uxf + self.cy[i] * uyf
                     feq = self.w[i] * rho * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * usq)
                     out[i] = fl[i] - (1.0 - bt) * om * (fl[i] - feq)
                     cu0 = self.cx[i] * ux + self.cy[i] * uy
@@ -164,11 +172,17 @@ class FluidGPU:
                     jx += nx
                 elif jx >= nx:
                     jx -= nx
-                if jy < 0:
-                    jy += ny
-                elif jy >= ny:
-                    jy -= ny
-                self.f[1 - src, i, jy, jx] = out[i] - self.w[i]
+                if ti.static(self.walls):
+                    if jy < 0 or jy >= ny:   # halfway bounce-back: returns to this node, reversed
+                        self.f[1 - src, ti.static([0, 3, 4, 1, 2, 7, 8, 5, 6][i]), iy, ix] = out[i] - self.w[i]
+                    else:
+                        self.f[1 - src, i, jy, jx] = out[i] - self.w[i]
+                else:
+                    if jy < 0:
+                        jy += ny
+                    elif jy >= ny:
+                        jy -= ny
+                    self.f[1 - src, i, jy, jx] = out[i] - self.w[i]
 
     @ti.kernel
     def pack_red(self):
@@ -177,7 +191,7 @@ class FluidGPU:
         self.fh[self.n + 1, 0] = self.red[3]
         self.fh[self.n + 1, 1] = self.red[4]
 
-    def step(self, x, y, vx, vy, om, rh, by):
+    def step(self, x, y, vx, vy, om, rh, by, bx=0.0):
         """One fluid step. Returns fh[n,2], th[n], sum over nodes of (1 - B) (the share of the body force that
         the fluid receives) and the mean fluid y velocity."""
         b = self._pbuf
@@ -186,7 +200,7 @@ class FluidGPU:
         self.map_disks()
         self.calls = getattr(self, "calls", 0) + 1
         do_max = self.calls % 50 == 0
-        self.collide_stream(by, self.src, int(do_max))
+        self.collide_stream(by, bx, self.src, int(do_max))
         self.src = 1 - self.src
         self.pack_red()
         fh = self.fh.to_numpy().astype(np.float64)
@@ -194,3 +208,14 @@ class FluidGPU:
             self.u_max, self.drho_max = fh[-1, 0], fh[-1, 1]   # Mach and compressibility check
         return fh[:-2, :2], fh[:-2, 2], fh[-2, 0], fh[-2, 1]
 
+
+    def moments(self):
+        """Density and velocity fields (ny, nx) of the current populations (for checks; slow, copies to host).
+        Velocity = first moment / rho, without the half-force correction."""
+        f = self.f.to_numpy()[self.src].astype(np.float64)
+        w = np.array([4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36])
+        f += w[:, None, None]
+        cx = np.array([0, 1, 0, -1, 0, 1, -1, -1, 1])
+        cy = np.array([0, 0, 1, 0, -1, 1, 1, -1, -1])
+        rho = f.sum(0)
+        return rho, np.tensordot(cx, f, 1) / rho, np.tensordot(cy, f, 1) / rho

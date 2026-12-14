@@ -41,7 +41,8 @@ def compress(mu, dphi, seed):
     start = np.zeros(n + 1, dtype=np.int64)
     pj = np.zeros(0, dtype=np.int64)
     tx, ty = np.zeros(0), np.zeros(0)
-    diag = np.zeros(12)
+    diag = np.zeros(19)
+    wt = np.zeros((len(r0), 2, 2))  # disk-wall springs (no walls here)
     xi = 2.0
     fh = np.zeros((n, 2))
     th = np.zeros(n)
@@ -60,7 +61,8 @@ def compress(mu, dphi, seed):
             if k % 10 == 0:
                 start, pj, tx, ty = lbmdem.build_pairs(x, y, r, L, L, 0.5, start, pj, tx, ty)
             lbmdem.dem_substeps(x, y, vx, vy, om, yun, r, m, inertia, fh, th, ext, start, pj, tx, ty, L, L,
-                                1, 1.0, A, 1e-12, 1e-3, 0.0, 1e-3, 1e-3, KN, 0.5 * KN, 0.2, mu, diag)
+                                1, 1.0, A, 1e-12, 1e-3, 0.0, 1e-3, 1e-3, KN, 0.5 * KN, 0.2, mu, diag,
+                                False, 0.0, 0.0, wt, lbmdem.C_LUB)
             if k > 200 and k % 100 == 0 and np.abs(vx).max() < 1e-7 and np.abs(vy).max() < 1e-7:
                 break
         p = pressure(x, y, r, start, pj)
