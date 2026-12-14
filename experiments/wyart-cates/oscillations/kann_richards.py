@@ -31,9 +31,7 @@ def viscosity(f, p):
 
 def relax_model(t, y, p):
     vol = 4 / 3 * np.pi * p["R"] ** 3  # sphere volume
-    m_eff = (
-        p["m_ball"] + 0.5 * vol * p["rho"]
-    )  # also in Kann's paper (it's a classical potential flow result)
+    m_eff = p["m_ball"] + 0.5 * vol * p["rho"]  # also in Kann's paper (it's a classical potential flow result)
 
     v, f = y
     gamma_dot = abs(v) / p["R"]
@@ -60,9 +58,7 @@ def steady_state(p):
 
 
 v_0, f_0 = steady_state(p)
-sol = solve_ivp(
-    relax_model, (0, 2), [v_0, f_0 + 0.01], args=(p,), method="Radau", max_step=1e-3
-)  # implicit solver
+sol = solve_ivp(relax_model, (0, 2), [v_0, f_0 + 0.01], args=(p,), method="Radau", max_step=1e-3)  # implicit solver
 
 plt.plot(sol.t, sol.y[0])
 plt.show()
