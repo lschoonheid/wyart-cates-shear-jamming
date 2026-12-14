@@ -29,7 +29,7 @@ OUT = Path(__file__).resolve().parent / "rate_sweeps.json"
 PHI = 0.55                                  # volume fraction: inside the DST range
 PHI_0 = 0.64                                # jamming fraction without friction
 PHI_M = 0.56                                # jamming fraction with friction
-EPS = 1.0                                   # inertia of the fluid (small)
+EPS = 1.0                                   # inertia of the fluid, rho H^2 sigma* / eta_s^2. Not small; the steady states do not depend on it
 GAMMA0 = 0.1                                # strain that the contacts need to follow a change of the stress
 
 # ---- Runs
