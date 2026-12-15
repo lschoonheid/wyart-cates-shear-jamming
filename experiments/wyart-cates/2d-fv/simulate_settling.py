@@ -5,17 +5,21 @@ Run:  uv run simulate_settling.py --phi 0.455 --mu 0.02 --t-end 2 --h 1.25 --nam
 Out:  runs/<name>.json   time series (t, U, F, f near the ball, max eta) and the parameters
       runs/<name>.npz    snapshots of f and eta in the cells at --snapshots times
 Next: plot_settling.py runs/<name>.json
+Progress: a tqdm bar over the simulated time (on stderr; in a log file it refreshes once a minute), plus a log line
+every 500 steps.
 
 The ball starts at rest in a suspension at rest (f = 0). Parameters: see Params in ballsolver.py
 (Richards et al. 2019 cornstarch fit; ball radius 2 cm in a container of radius 6 cm, as the 12 x 12 cm box of von Kann et al. 2013).
 """
 import argparse
 import json
+import sys
 import time
 from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
+from tqdm import tqdm
 
 from ballsolver import Params, Solver
 
@@ -70,28 +74,35 @@ def main():
     k, t0 = 0, time.time()
     out = HERE / "runs"
     out.mkdir(exist_ok=True)
+    tty = sys.stderr.isatty()
+    pbar = tqdm(total=a.t_end, desc=a.name, unit="s sim", mininterval=1 if tty else 60, dynamic_ncols=tty,
+                bar_format="{desc}: {n:.3f}/{total:.2f} s simulated |{bar}| [{elapsed}<{remaining}]{postfix}")
     while st.t < a.t_end:
         st, dg = s.step(st)
         k += 1
+        pbar.update(min(dg["dt"], a.t_end - pbar.n))
+        if k % 50 == 0:
+            pbar.set_postfix_str(f"U = {st.U:.4f} m/s" + (f", gap {gaps[-1] * 1e3:.1f} mm" if gaps else ""), refresh=False)
         ts.append(st.t); Us.append(st.U); Fs.append(dg["F"])
         fsh.append(float((st.f * wts).sum() / wts.sum())); etamax.append(float(dg["eta"].max()))
         if st.zb is not None:
             gaps.append(float(-p.R - st.zb))               # gap between the ball surface and the bottom
             if gaps[-1] < 2 * p.h:
-                print(f"t = {st.t:.4f} s: gap {gaps[-1] * 1e3:.2f} mm < 2 h, stop", flush=True)
+                pbar.write(f"t = {st.t:.4f} s: gap {gaps[-1] * 1e3:.2f} mm < 2 h, stop")
                 break
         if len(snaps["t"]) < len(snap_times) and st.t >= snap_times[len(snaps["t"])]:
             snaps["t"].append(st.t); snaps["f"].append(st.f.astype(np.float32)); snaps["eta"].append(dg["eta"].astype(np.float32))
         if k % 500 == 0:
-            print(f"t = {st.t:.4f} s, U = {st.U:.4f} m/s, f(shell) = {fsh[-1]:.3f}, dt = {dg['dt']:.2e}, "
-                  f"{(time.time()-t0)/st.t:.0f} s wall per s simulated", flush=True)
+            pbar.write(f"t = {st.t:.4f} s, U = {st.U:.4f} m/s, f(shell) = {fsh[-1]:.3f}, dt = {dg['dt']:.2e}, "
+                       f"{(time.time()-t0)/st.t:.0f} s wall per s simulated")
         if k % 2000 == 0:                                  # partial save, so a long run is usable before it ends
             (out / f"{a.name}.json").write_text(json.dumps({"params": asdict(p), "cells": [s.Nr, s.Nz], "partial": True,
                 "wall_s": time.time() - t0, "steps": k, "t": ts, "U": Us, "F": Fs, "f_shell": fsh, "eta_max": etamax, "gap": gaps}) + "\n")
             np.savez_compressed(out / f"{a.name}.npz", t=np.array(snaps["t"]), f=np.array(snaps["f"]),
                                 eta=np.array(snaps["eta"]), rc=s.rc, zc=s.zc, R=p.R)
         if not np.isfinite(st.U):
-            print("diverged"); break
+            pbar.write("diverged"); break
+    pbar.close()
     res = {"params": asdict(p), "cells": [s.Nr, s.Nz], "wall_s": time.time() - t0, "steps": k,
            "t": ts, "U": Us, "F": Fs, "f_shell": fsh, "eta_max": etamax, "gap": gaps}
     (out / f"{a.name}.json").write_text(json.dumps(res) + "\n")
