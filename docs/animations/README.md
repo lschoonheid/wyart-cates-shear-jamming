@@ -35,3 +35,17 @@ Regenerate:
 - `experiments/wyart-cates/2d-fv/animate_settling.py runs/<name>.json` (needs `simulate_settling.py --snapshots 300`)
 - `experiments/wyart-cates/2d-lbm/animate_frames.py frames_<tag>.npz` (needs `simulate_settling_cylinder_gpu.py --frames 300`)
 - `experiments/wyart-cates/2d-lbm-dem/animate_intruder.py TAG [TAG]` (needs `simulate_intruder.py --frame-every 1000`)
+
+## Finite volume with the smoothing length ℓ = 2 mm (used in the top-level README)
+
+The same cases as above, re-run with ℓ = 2 mm: smooth f fields without grid-scale stripes, but different numbers
+(smaller oscillation, lower mean speed, slightly higher frequency).
+
+| file | case | result |
+|---|---|---|
+| `fv_ell2_main_phi0.460_mu0.05.mp4` | sphere, φ = 0.46, 50 g, 6 cm container | 4.4 Hz, speed ~0.02–0.04 m/s (ℓ = 0: 3.8 Hz, 0.025–0.12 m/s) |
+| `fv_ell2_bot_phi0.460_mu0.05.mp4` | same, with a container bottom | brake at a gap of ~0.3 cm, then creep |
+| `fv_ell2_bot_phi0.455_mu0.05.mp4` | φ = 0.455 (no bulk oscillation), with a bottom | brake at ~1.3 cm, then creep |
+| `fv_ell2_shp_R2_cylinder_phi0.460_mu0.05.mp4` | flat cylinder, R = 2 cm, L = 4 cm | 4.1 Hz |
+| `fv_ell2_shp_R2_rod_phi0.460_mu0.05.mp4` | long rod, flat tip | 3.85 Hz |
+| `fv_ell2_shp_R2_cappedrod_phi0.460_mu0.05.mp4` | long rod, round tip | 3.75 Hz |

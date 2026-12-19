@@ -376,7 +376,8 @@ class Solver:
         Dv_f, Dv_D = Dv[:, fr], Dv[:, fx]
         nc = Dv.shape[0]
         S = sp.bmat([[A_ff, -Dv_f.T], [-Dv_f, None]], format="csc")
-        lu = splu(S)
+        lu = splu(S)    # needs true row pivoting: the penalised ball makes S nearly singular. Tested 2026-12-16:
+                        # MKL PARDISO (static pivoting) gave relative residuals ~1e-2 on this system, SuperLU ~2e-7.
 
         conv = self.convection(s.x, s.U)
         base = (self.M / dt * s.x - self.M * conv)[fr]

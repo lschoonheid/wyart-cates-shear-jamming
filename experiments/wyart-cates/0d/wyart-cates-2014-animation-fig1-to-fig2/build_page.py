@@ -5,6 +5,8 @@ In:   page.template.html    layout and style; {{JS}}, {{THEME_JS}}, {{FIG1}} and
       theme.js              dark and light theme, with its button
       figures/paper_fig1.png   Fig. 1 of the paper (image of the original, (c) 2014 American Physical Society)
       figures/paper_fig2.png   Fig. 2 of the paper (image of the original, (c) 2014 American Physical Society)
+      The two paper figures are copyrighted and not distributed with this repository: put your own
+      copies of Fig. 1 and Fig. 2 (PRL 112, 098302) in figures/ under these names before building.
 Out:  ../wyart-cates-2014-animation-fig1-to-fig2.html   one file: no other file is needed to open it
 
 There is no data file: page.js calculates all curves from eqs. (3) and (4) of the paper.
