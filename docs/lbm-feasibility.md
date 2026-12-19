@@ -266,11 +266,11 @@ Reading:
 ## Sources
 
 - Richards, Royer, Liebchen, Guy, Poon, "Competing time scales lead to oscillations in shear-thickening
-  suspensions", PRL 122, 2019 (context/ in this repo): Eqs. 1–3, 8, 11, epsilon_c = 2e-5, cornstarch parameters.
+  suspensions", PRL 123, 038004 (2019), https://doi.org/10.1103/PhysRevLett.123.038004: Eqs. 1–3, 8, 11, epsilon_c = 2e-5, cornstarch parameters.
 - Wyart & Cates, "Discontinuous shear thickening without inertia in dense non-Brownian suspensions",
-  PRL 112, 098302 (2014) (context/).
+  PRL 112, 098302 (2014). https://doi.org/10.1103/PhysRevLett.112.098302
 - von Kann, Snoeijer, van der Meer, "Velocity oscillations and stop-go cycles: the trajectory of an object
-  settling in a cornstarch suspension", PRE 87, 042301 (2013) (context/): Fig. 6 frequencies and amplitudes.
+  settling in a cornstarch suspension", PRE 87, 042301 (2013), https://doi.org/10.1103/PhysRevE.87.042301: Fig. 6 frequencies and amplitudes.
 - Pradipto & Hayakawa, "Impact-induced hardening in dense frictional suspensions", PRF 6, 033301 (2021).
   https://arxiv.org/abs/2005.02719 (read: setup Sec. II.B, Appendix A).
 - Pradipto & Hayakawa, "Simulation of dense non-Brownian suspensions with the lattice Boltzmann method:

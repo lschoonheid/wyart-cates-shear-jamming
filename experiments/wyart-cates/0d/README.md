@@ -8,5 +8,6 @@ Run the scripts with uv (see the setup in the top-level README). Each script mak
     uv run plot_fig1.py
     uv run plot_fig2.py
 
-`wyart-cates-2014-animation-fig1-to-fig2.html` is an animation. It shows how Fig. 1 evolves into Fig. 2.
-Open it in a browser. To build it again, run `build_page.py` in the folder with the same name.
+`wyart-cates-2014-animation-fig1-to-fig2/` builds an HTML animation that shows how Fig. 1 evolves into Fig. 2.
+The page shows the original paper figures, which are copyrighted and not included here: put your own copies in
+`figures/paper_fig1.png` and `figures/paper_fig2.png`, then run `build_page.py`.

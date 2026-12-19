@@ -1,6 +1,6 @@
 # FEM cross-check of the continuum model: a ball settling in a Wyart–Cates suspension
 
-Written 2026-12-14 (overnight, autonomous run). Code: `experiments/wyart-cates/2d-fem/`.
+Written 2026-12-14. Code: `experiments/wyart-cates/2d-fem/`.
 Compared with the finite-volume (FV) solver in `experiments/wyart-cates/2d-fv/`.
 
 ## Summary (06:15; runs still going: extra-fine mesh, fine mesh at η_s = 6 mPa s, η_s = 6 mPa s at μ = 50 g and at φ = 0.455, cap 1e8, ℓ = 2.5 mm)

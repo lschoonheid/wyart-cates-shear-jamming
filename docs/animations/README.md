@@ -1,6 +1,6 @@
 # Animations: settling ball with the jamming visualised
 
-All runs are short re-runs of the pinned cases from `docs/overnight-results.md`, with dense frame output.
+All runs are short re-runs of the pinned cases from `docs/results.md`, with dense frame output.
 
 | file | method | what you see |
 |---|---|---|
@@ -23,7 +23,7 @@ How to read the continuum/LBM panels:
 - The view is in the ball (cylinder) frame: the suspension streams upward past the ball. Grey bars mark the container
   walls. The right panels show the ball speed and the depth fallen, with the current time marked in red.
 - The no-ell finite-volume run shows grid-scale streaks in f: the local model has no length scale, so the
-  jammed bands shrink to the grid (see "Not settled" in `overnight-results.md`). The ell runs are smooth.
+  jammed bands shrink to the grid (see "Not settled" in `docs/results.md`). The ell runs are smooth.
 
 The particle panels are qualitative (2D, periodic box, intruder 1000x the fluid density). Speeds are in a/t0 (a: small
 disk radius, t0: viscous time scale of the repulsion). The colour is normalised by each run's own mean intruder

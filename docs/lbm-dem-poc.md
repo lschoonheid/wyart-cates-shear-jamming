@@ -1,6 +1,6 @@
 # LBM–DEM proof of concept: does a settling intruder oscillate in a dense 2D frictional suspension?
 
-Written 2026-12-14 (overnight, autonomous run). Code: `experiments/wyart-cates/2d-lbm-dem/`
+Written 2026-12-14. Code: `experiments/wyart-cates/2d-lbm-dem/`
 (README there lists the files and how to run them). All numbers below come from the JSON files in that folder
 (`analysis.json`, `runs/*.json`); all figures `fig_*.png` named below are in that folder too.
 
@@ -332,11 +332,11 @@ the GPU for the ~10–100× more particles and time steps (see next section).
 ## Sources
 
 - von Kann, Snoeijer, van der Meer, *Velocity oscillations and stop-go cycles: the trajectory of an object
-  settling in a cornstarch suspension*, PRE 87, 042301 (2013). https://doi.org/10.1103/PhysRevE.87.042301 (copy in `context/`)
+  settling in a cornstarch suspension*, PRE 87, 042301 (2013). https://doi.org/10.1103/PhysRevE.87.042301
 - Richards, Royer, Liebchen, Guy, Poon, *Competing timescales lead to oscillations in shear-thickening
-  suspensions*, PRL 123, 038004 (2019). https://doi.org/10.1103/PhysRevLett.123.038004 (copy in `context/`)
+  suspensions*, PRL 123, 038004 (2019). https://doi.org/10.1103/PhysRevLett.123.038004
 - Wyart & Cates, *Discontinuous shear thickening without inertia in dense non-Brownian suspensions*,
-  PRL 112, 098302 (2014). https://doi.org/10.1103/PhysRevLett.112.098302 (copy in `context/`)
+  PRL 112, 098302 (2014). https://doi.org/10.1103/PhysRevLett.112.098302
 - Seto, Mari, Morris, Denn, *Discontinuous shear thickening of frictional hard-sphere suspensions*,
   PRL 111, 218301 (2013). https://arxiv.org/abs/1306.5985
 - Mari, Seto, Morris, Denn, *Shear thickening, frictionless and frictional rheologies in non-Brownian

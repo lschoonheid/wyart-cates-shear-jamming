@@ -11,7 +11,7 @@ with the time-dependent frictional-contact fraction of Richards et al., PRL (201
 Frictional contacts build up in front of the body, the drag rises and the body slows down; then the contacts relax.
 The frequency (1–5 Hz) and speed (0.03–0.3 m/s) are an order of magnitude below the experiment (40–47 Hz, 0.5–0.9 m/s).
 The 0D model already predicts this gap, so it is a limit of the model, not of the numerics.
-Summary: [`docs/overnight-results.md`](docs/overnight-results.md).
+Summary: [`docs/results.md`](docs/results.md).
 
 ## The model without space: 0D and 1D
 
@@ -165,7 +165,7 @@ The LBM codes use the GPU through Taichi (Vulkan). Each experiment folder has a 
 | [`0d/`](experiments/wyart-cates/0d/) | Fig. 1 and 2 of Wyart–Cates (2014) from the algebraic equations, plus an HTML animation | — |
 | [`1d/`](experiments/wyart-cates/1d/) | Sheared gap between two walls, compared with Hermes et al. (2016), Fig. 5 | — |
 | [`oscillations/`](experiments/wyart-cates/oscillations/) | 0D ball model (Richards type) and the stability map of steady settling | — |
-| [`2d-fv/`](experiments/wyart-cates/2d-fv/) | Continuum WC model around a settling ball, finite volume (axisymmetric or planar) | [`overnight-results.md`](docs/overnight-results.md) |
+| [`2d-fv/`](experiments/wyart-cates/2d-fv/) | Continuum WC model around a settling ball, finite volume (axisymmetric or planar) | [`results.md`](docs/results.md) |
 | [`2d-fem/`](experiments/wyart-cates/2d-fem/) | Same model with body-fitted finite elements, as a cross-check of the FV solver | [`fem-continuum.md`](docs/fem-continuum.md) |
 | [`2d-lbm/`](experiments/wyart-cates/2d-lbm/) | Surrogate LBM: WC viscosity in the collision operator, settling cylinder | [`lbm-feasibility.md`](docs/lbm-feasibility.md) |
 | [`2d-lbm-dem/`](experiments/wyart-cates/2d-lbm-dem/) | Resolved particles: LBM fluid and frictional DEM disks, heavy intruder | [`lbm-dem-poc.md`](docs/lbm-dem-poc.md) |
@@ -175,8 +175,7 @@ Curated figures with checked captions are in the `pinned/` directories of `2d-fv
 ## Docs
 
 - [`methods-for-ball-oscillations.md`](docs/methods-for-ball-oscillations.md): literature check of which numerical methods could work
-- [`overnight-results.md`](docs/overnight-results.md): results of all three methods side by side
-- [`presentation-qa.md`](docs/presentation-qa.md): expected questions and answers for the presentation
+- [`results.md`](docs/results.md): results of all three methods side by side
 - [`stop-go-near-bottom.md`](docs/stop-go-near-bottom.md): stop-go near the container bottom, continuum vs particles
 - [`shape-study.md`](docs/shape-study.md): sphere vs flat cylinder vs rod (von Kann's cylinder)
 - [`lbm-dem-stopgo.md`](docs/lbm-dem-stopgo.md): LBM–DEM with a bottom wall

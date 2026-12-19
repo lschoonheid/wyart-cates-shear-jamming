@@ -92,7 +92,7 @@ Read directly:
 - Pradipto & Hayakawa, "Impact-induced hardening in dense frictional suspensions", Phys. Rev. Fluids 6, 033301 (2021). https://arxiv.org/abs/2005.02719
 - Pradipto & Hayakawa, "Effective viscosity and elasticity in dense suspensions under impact: Toward a modeling of walking on suspensions". https://arxiv.org/abs/2205.13822
 - Pradipto & Hayakawa, "Simulation of dense non-Brownian suspensions with the lattice Boltzmann method: Shear jammed and fragile states", Soft Matter 16, 945 (2020). https://arxiv.org/abs/1904.02929
-- Richards et al. (2019), von Kann et al. (2013), Wyart & Cates (2014): in `context/` (not tracked by git).
+- Richards et al., PRL 123, 038004 (2019), https://doi.org/10.1103/PhysRevLett.123.038004 ; von Kann et al., PRE 87, 042301 (2013), https://doi.org/10.1103/PhysRevE.87.042301 ; Wyart & Cates, PRL 112, 098302 (2014), https://doi.org/10.1103/PhysRevLett.112.098302
 
 From search results (abstracts and excerpts only):
 - Baumgarten & Kamrin, "A general fluid–sediment mixture model and constitutive theory validated in many flow regimes", J. Fluid Mech. 861, 721 (2019). https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/general-fluidsediment-mixture-model-and-constitutive-theory-validated-in-many-flow-regimes/375C769ECCC2A508F7167E6DD32C0A5E
